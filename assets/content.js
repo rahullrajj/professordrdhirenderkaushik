@@ -423,7 +423,7 @@ window.SITE_CONTENT = {
     [
       "Contributions",
       "8",
-      "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=700"
+      "assets/uploads/1798481487959.jpeg"
     ],
     [
       "Qualifications",
