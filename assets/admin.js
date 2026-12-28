@@ -14,8 +14,14 @@ const docs={},files={};let logged=false,view='index.html',tab='content';
 const dirty=(path,text)=>files[path]=text;
 const saveContent=()=>dirty('assets/content.js','/* Edit from admin.html */\nwindow.SITE_CONTENT = '+JSON.stringify(C,null,2)+';\n');
 const savePage=f=>dirty(f,()=>'<!doctype html>\n'+docs[f].documentElement.outerHTML);
-const api=async(path,opt={})=>{const r=await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/contents/${path}`,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim()}});
- if(r.status===404&&!opt.method)return null;if(!r.ok)throw Error('GitHub error '+r.status+'. Repo name aur token ki permission check karein.');return r.json()};
+let php=false,prefix='';
+const gh=p=>`https://api.github.com/repos/${$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,'')}/${p}`;
+const auth=()=>php?{'X-Admin-Password':$('token').value}:{Authorization:'Bearer '+$('token').value.trim()};
+const api=async(path,opt={})=>{const url=php?'save.php?path='+encodeURIComponent(path):gh('contents/'+prefix+path);
+ const r=await fetch(url,{...opt,method:php&&opt.method?'POST':opt.method||'GET',cache:'no-store',headers:auth()});
+ if(r.status===404&&!opt.method)return null;
+ if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(php?(j.message||'Server error '+r.status):({401:'Token galat ya expire ho gaya hai.',403:'Token ko “Contents: Read and write” permission dein.',404:'Repo nahi mila ya token ko is repo ka access nahi hai.'}[r.status]||'GitHub error '+r.status+': '+(j.message||'')))}
+ return r.json()};
 const b64=b=>{let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
 const dec=j=>new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const read=async f=>{if(f in files)return typeof files[f]==='function'?files[f]():files[f];if(logged){const j=await api(f);return j?dec(j):''}const r=await fetch(f,{cache:'no-store'});return r.ok?r.text():''};
@@ -114,7 +120,9 @@ function photos(){C.photos??={};return [...new Set(PH.map(p=>p[0]))].map(g=>card
 function texts(){C.ui??={};return el('div',{className:'card'},...Object.entries(UI).map(([k,[l,d]])=>field(l,C.ui[k]??d,v=>{C.ui[k]=v;saveContent()})))}
 async function show(){
  [...$('menu').children].forEach(b=>b.classList.toggle('on',b.dataset.k===view));
- const v=$('view'),cur=view;v.replaceChildren(el('p',{textContent:'Loading…'}));
+ const v=$('view'),cur=view;
+ if(!logged){v.replaceChildren(el('div',{className:'card'},el('p',{textContent:'Editing shuru karne ke liye pehle upar login karein.'})));return}
+v.replaceChildren(el('p',{textContent:'Loading…'}));
  const head=(t,s)=>[el('h2',{textContent:t}),el('p',{className:'hint',textContent:s})];
  if(cur==='photos'){v.replaceChildren(...head('Design photos','Background aur card ke peeche wali photos.'),...photos());return}
  if(cur==='texts'){v.replaceChildren(...head('Footer aur button texts','Jo text har page par fixed dikhta hai.'),texts());return}
@@ -138,8 +146,14 @@ let num=0;for(const [group,items] of [['Website pages',PAGES],['Content',[['post
 $('find').oninput=()=>{const q=$('find').value.toLowerCase().trim();
  $('view').querySelectorAll('label').forEach(l=>{const hit=!q||(l.textContent+' '+(l.querySelector('input,textarea')?.value||'')).toLowerCase().includes(q);l.hidden=!hit;if(q&&hit)for(let p=l.parentElement;p&&p!==$('view');p=p.parentElement)if(p.tagName==='DETAILS')p.open=true})};
 setInterval(()=>{const n=Object.keys(files).length;$('count').textContent=n?n+' file(s) publish hona baaki':'Sab saved'},800);
-$('login').onclick=async()=>{if(Object.keys(files).length)return say('Pehle login karein, phir badlav karein. Page reload karein.');
- try{logged=true;const t=await read('assets/content.js');if(!t)throw Error('content.js repo mein nahi mili.');const w={};new Function('window',t)(w);Object.assign(C,w.SITE_CONTENT);for(const k in docs)delete docs[k];localStorage.setItem('repo',$('repo').value);$('loginbox').open=false;say('Login ho gaya.');show()}catch(e){logged=false;say(e.message)}};
+$('login').onclick=async()=>{
+ if(!$('token').value)return say(php?'Password likhein.':'Token likhein.');
+ try{say('Login ho raha hai…');prefix='';let j=await api('assets/content.js');
+  if(!j&&!php){const r=await fetch(gh('git/trees/HEAD?recursive=1'),{headers:auth()});if(!r.ok)throw Error('Repo nahi mila. username/repo aur token ka access check karein.');
+   const hit=(await r.json()).tree.find(x=>x.path.endsWith('assets/content.js'));if(hit){prefix=hit.path.slice(0,-'assets/content.js'.length);j=await api('assets/content.js')}}
+  if(!j)throw Error('Website ki assets/content.js file nahi mili. Sahi repo / folder check karein.');
+  const w={};new Function('window',dec(j))(w);Object.assign(C,w.SITE_CONTENT);logged=true;
+  localStorage.setItem('repo',$('repo').value);$('loginbox').open=false;say('Login ho gaya. Ab badlav karein aur “Publish” dabayein.');show()}catch(e){say(e.message)}};
 const prepare=()=>{if('assets/content.js' in files)posts()};
 $('pub').onclick=async()=>{if(!logged)return say('Publish ke liye login karein.');$('pub').disabled=true;
  try{prepare();for(const p of Object.keys(files)){say('Publishing '+p+'…');const old=await api(p),text=typeof files[p]==='function'?files[p]():files[p];
@@ -147,5 +161,6 @@ $('pub').onclick=async()=>{if(!logged)return say('Publish ke liye login karein.'
   say('Publish ho gaya. Website 1–2 minute mein update hogi.')}catch(e){say(e.message)}$('pub').disabled=false};
 $('dl').onclick=()=>{prepare();const all=Object.entries(files);if(!all.length)return say('Koi badlav nahi hai.');all.forEach(([p,t])=>el('a',{href:URL.createObjectURL(new Blob([typeof t==='function'?t():t])),download:p.split('/').pop()}).click());say(all.length+' files download hui. content.js ko assets folder mein rakhein.')};
 addEventListener('beforeunload',e=>{if(Object.keys(files).length)e.preventDefault()});
-$('repo').value=localStorage.getItem('repo')||'';show();
+$('repo').value=localStorage.getItem('repo')||'';
+fetch('save.php?ping=1',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.php){php=true;$('repo').parentElement.hidden=true;$('token').parentElement.firstElementChild.textContent='Admin password'}}).catch(()=>{}).finally(show);
 })();
