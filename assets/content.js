@@ -159,7 +159,8 @@ window.SITE_CONTENT = {
       "ETHES-2026, an international conference organized in March 2026.",
       "March 2026",
       "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "ETHES-2026 was an international conference on Emerging Trends in Health, Environment and Sustainability, organized in March 2026."
+      "<h2>ETHES-2026 was an international conference on Emerging Trends in Health, Environment and Sustainability, organized in March 2026.</h2>",
+      "emerging-trends-in-health-environment-and-sustainability"
     ],
     [
       "Conference",
@@ -167,7 +168,8 @@ window.SITE_CONTENT = {
       "CDTK-2024, an international conference on traditional knowledge.",
       "November 2024",
       "https://images.pexels.com/photos/7230192/pexels-photo-7230192.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "CDTK-2024 was an International Conference on Communication and Dissemination of Traditional Knowledge, organized in November 2024."
+      "CDTK-2024 was an International Conference on Communication and Dissemination of Traditional Knowledge, organized in November 2024.",
+      "communicating-traditional-knowledge"
     ],
     [
       "Event",
@@ -175,7 +177,8 @@ window.SITE_CONTENT = {
       "Science Conclave and Agro-Tech Expo.",
       "March 2023",
       "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "The International Science Conclave and Agro-Tech Expo was organized in March 2023."
+      "The International Science Conclave and Agro-Tech Expo was organized in March 2023.",
+      "international-science-conclave"
     ],
     [
       "Congress",
@@ -183,7 +186,8 @@ window.SITE_CONTENT = {
       "Prof. Kaushik served as Organizing Secretary.",
       "December 2017",
       "https://images.pexels.com/photos/7681064/pexels-photo-7681064.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "Prof. (Dr.) Dhirender Kaushik served as Organizing Secretary of the 69th Indian Pharmaceutical Congress, held in December 2017."
+      "Prof. (Dr.) Dhirender Kaushik served as Organizing Secretary of the 69th Indian Pharmaceutical Congress, held in December 2017.",
+      "69th-indian-pharmaceutical-congress"
     ]
   ],
   "media": [
@@ -456,5 +460,35 @@ window.SITE_CONTENT = {
     "Network pharmacology",
     "Toxicology and protective effects of natural compounds",
     "Liposomes and other drug delivery systems"
+  ],
+  "menu": [
+    [
+      "Home",
+      "index.html"
+    ],
+    [
+      "About",
+      "about.html"
+    ],
+    [
+      "Professional Journey",
+      "journey.html"
+    ],
+    [
+      "Publications",
+      "publications.html"
+    ],
+    [
+      "Blog",
+      "blog.html"
+    ],
+    [
+      "Media",
+      "media.html"
+    ],
+    [
+      "Contact",
+      "contact.html"
+    ]
   ]
 };
