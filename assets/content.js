@@ -313,7 +313,7 @@ window.SITE_CONTENT = {
       "Contributing to the academic environment through teaching, research and student mentorship."
     ]
   ],
-  "portrait": "assets/dhirender-kaushik.webp",
+  "portrait": "assets/uploads/1798480494807.webp",
   "cardPhotos": [
     [
       "Research Interests",
