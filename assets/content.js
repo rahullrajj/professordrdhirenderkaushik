@@ -189,7 +189,7 @@ window.SITE_CONTENT = {
   "media": [
     [
       "Prof. (Dr.) Dhirender Kaushik",
-      "assets/dhirender-kaushik.webp",
+      "assets/uploads/1798480229290.webp",
       "Profile"
     ],
     [
