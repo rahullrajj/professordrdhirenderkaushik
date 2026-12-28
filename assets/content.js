@@ -353,7 +353,7 @@ window.SITE_CONTENT = {
     [
       "Qualifications",
       "3",
-      "https://images.pexels.com/photos/7615415/pexels-photo-7615415.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "assets/uploads/1798485754020.webp"
     ],
     [
       "Teaching",
