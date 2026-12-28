@@ -328,7 +328,7 @@ window.SITE_CONTENT = {
     [
       "Research Interests",
       "3",
-      "assets/uploads/1798483187625.webp"
+      "assets/uploads/1798483333807.webp"
     ],
     [
       "Research Interests",
