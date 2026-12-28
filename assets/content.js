@@ -348,7 +348,7 @@ window.SITE_CONTENT = {
     [
       "Qualifications",
       "2",
-      "https://images.pexels.com/photos/5428263/pexels-photo-5428263.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "assets/uploads/1798484901547.webp"
     ],
     [
       "Qualifications",
