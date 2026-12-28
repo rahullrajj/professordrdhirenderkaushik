@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f2f7fa;color:#082e4c}
+header{position:sticky;top:0;background:#fff;padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 2px 10px #0001;z-index:2}header b{margin-right:auto}
+main{max-width:860px;margin:20px auto;padding:0 14px}section,details{background:#fff;border:1px solid #dfe8ee;border-radius:10px;padding:14px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}label{display:block;font-size:12px;margin-top:8px}
+input,textarea{width:100%;padding:8px;border:1px solid #c5d5e0;border-radius:6px;font:inherit}
+button{padding:8px 14px;border:1px solid #c99b36;border-radius:20px;background:#fff;color:#082e4c;cursor:pointer}button.main{background:#e5bd59;font-weight:700}
+.row{border-top:1px solid #dfe8ee;padding:10px 0;margin-top:10px}.row>button,.row>label{margin-right:6px}#msg{white-space:pre-wrap;font-weight:600}
+</style></head><body>
+<header><b>Website Admin</b><button id="down">Download content.js</button><button id="pub" class="main">Publish to website</button></header>
+<main><section><h3>Login (GitHub)</h3><label>Repository (username/repo)<input id="repo" placeholder="username/portfolio"></label><label>Access token<input id="token" type="password" autocomplete="off"></label><p><button id="login">Login and load latest content</button></p><div id="msg"></div></section><div id="editor"></div></main>
+<script src="assets/content.js"></script><script src="assets/admin.js"></script></body></html>
