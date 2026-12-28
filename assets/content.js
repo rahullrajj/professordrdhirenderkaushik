@@ -1,7 +1,7 @@
 /* Edit from admin.html */
 window.SITE_CONTENT = {
   "name": "Prof. (Dr.) Dhirender Kaushik",
-  "role": "Professor · Department of Pharmaceutical Sciences",
+  "role": "Professor · Department of Pharmaceutical Sciencess",
   "institution": "Gurugram University, Gurugram, Haryana",
   "email": "dkaushik.apti@gmail.com",
   "heroText": "Research, education and academic leadership shaped by scientific curiosity and a commitment to meaningful discovery.",
@@ -388,12 +388,12 @@ window.SITE_CONTENT = {
     [
       "Contributions",
       "1",
-      "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=700"
+      "assets/uploads/1798481311972.webp"
     ],
     [
       "Contributions",
       "2",
-      "https://images.pexels.com/photos/267582/pexels-photo-267582.jpeg?auto=compress&cs=tinysrgb&w=700"
+      "assets/uploads/1798481179823.webp"
     ],
     [
       "Contributions",
