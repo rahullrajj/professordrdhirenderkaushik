@@ -362,12 +362,12 @@ window.SITE_CONTENT = {
     [
       "Teaching",
       "1",
-      "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "assets/uploads/1798489652857.webp"
     ],
     [
       "Teaching",
       "2",
-      "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "assets/uploads/1798489897887.jpeg"
     ],
     [
       "Teaching",
