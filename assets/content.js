@@ -428,7 +428,7 @@ window.SITE_CONTENT = {
     [
       "Qualifications",
       "1",
-      "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "assets/uploads/1798484461304.webp"
     ]
   ],
   "phd": [
