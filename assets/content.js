@@ -393,7 +393,7 @@ window.SITE_CONTENT = {
     [
       "Contributions",
       "2",
-      "assets/uploads/1798481179823.webp"
+      "assets/uploads/1798482582431.webp"
     ],
     [
       "Contributions",
