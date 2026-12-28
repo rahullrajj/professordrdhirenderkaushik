@@ -260,7 +260,7 @@ window.SITE_CONTENT = {
     ],
     [
       "National Responsibilities",
-      "Inspector, Pharmacy Council of India since 2015. CPCSEA Nominee, Government of India."
+      "Inspector, Pharmacy Council of India since 2015."
     ],
     [
       "Editorial & Research",
