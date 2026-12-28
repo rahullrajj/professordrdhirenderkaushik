@@ -323,7 +323,7 @@ window.SITE_CONTENT = {
     [
       "Research Interests",
       "2",
-      "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=900"
+      "assets/uploads/1798483857020.webp"
     ],
     [
       "Research Interests",
