@@ -198,9 +198,9 @@ window.SITE_CONTENT = {
       "Laboratory"
     ],
     [
-      "Laboratory analysis",
-      "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "Laboratory"
+      "\"Prof. (Dr.) Dhirender Kaushik with Faculty Members and Team During an Academic Gathering\"",
+      "assets/uploads/1798573267572.webp",
+      "Academic Events & Activities"
     ],
     [
       "Scientific glassware",
