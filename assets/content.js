@@ -346,7 +346,7 @@ window.SITE_CONTENT = {
     [
       "Research Interests",
       "6",
-      "assets/uploads/1798484351426.webp"
+      "assets/uploads/1798547413727.webp"
     ],
     [
       "Qualifications",
