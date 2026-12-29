@@ -160,11 +160,11 @@ window.SITE_CONTENT = {
       "March 2026",
       "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=900",
       "<h1>Understanding Toxicology: Its Role in Health, Safety and Medical Research</h1><h2><span>Introduction</span></h2><h2><p><span>Toxicology is the scientific study of how chemicals, drugs, and harmful substances affect living organisms. It helps researchers understand how exposure to different substances can impact the human body and overall health.</span></p></h2><h2><span>Importance of Toxicology in Healthcare</span></h2><h2><p><span>Toxicology plays an important role in modern healthcare and medical research. It helps identify harmful substances, understand their effects, and evaluate the safety of medicines, chemicals, and everyday products. This knowledge supports safer drug development and better patient care.</span></p></h2><h2><span>Toxicology and Medical Research</span></h2><h2><p><span>An important area of toxicology is studying how the body responds to different levels of exposure. Researchers examine the effects of substances on organs, tissues, and biological systems to identify potential health risks and improve safety measures.</span></p></h2><h2><span>Conclusion</span></h2><h2><p><span>Toxicology contributes significantly to medical science, pharmaceutical research, and public health. By improving our understanding of harmful substances, it helps promote safer environments, better healthcare practices, and improved health outcomes.</span></p></h2>",
-      "emerging-trends-in-health-environment-and-sustainability"
+      "understanding-toxicology-the-science-of-chemical-exposure-to"
     ],
     [
       "Pharmaceutical Sceinces",
-      "Communicating Traditional Knowledge",
+      "Understanding Toxicology: The Science of Chemical Exposure, Toxic Effects and Human Health",
       "CDTK-2024, an international conference on traditional knowledge.",
       "November 2024",
       "https://images.pexels.com/photos/7230192/pexels-photo-7230192.jpeg?auto=compress&cs=tinysrgb&w=900",
