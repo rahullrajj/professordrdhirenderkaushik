@@ -275,7 +275,7 @@ window.SITE_CONTENT = {
     "Former Chairperson, Department of Pharmaceutical Sciences, Gurugram University",
     "Former Controller of Examinations, Gurugram University",
     "Chairman, Building Advisory Committee, Gurugram University",
-    "Former Chairman, Boards of Studies in Pharmacy, Neurosciences, Engineering & Technology, and Public Health, Gurugram University"
+    "Former Chairman, Boards of Studies in Pharmacy, Neurosciences, Engineering & Technology, and Public Health"
   ],
   "professionalBodies": [
     "Organizing Secretary, 69th Indian Pharmaceutical Congress, Chandigarh (2017-)",
