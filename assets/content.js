@@ -270,7 +270,7 @@ window.SITE_CONTENT = {
   "administrative": [
     "Chairperson, Department of Nursing, Gurugram University",
     "In-charge, offsite campus SEART, Gurugram and RACE, Sidhrawali",
-    "Member, University Court, Kurukshetra University and Gurugram University",
+    "Member, Kurukshetra University and Gurugram University",
     "Member, Academic Council; former Member, Executive Council, Gurugram University",
     "Former Chairperson, Department of Pharmaceutical Sciences",
     "Former Controller of Examinations",
