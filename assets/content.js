@@ -183,14 +183,14 @@ window.SITE_CONTENT = {
   ],
   "media": [
     [
-      "Recognised with the prestigious OneStage Changemaker Award 2026 for exemplary leadership in advancing sustainability and inspiring collective action. A proud moment of contributing towards a more sustainable future.",
+      "\"Recognised with the prestigious OneStage Changemaker Award 2026 for exemplary leadership in advancing sustainability and inspiring collective action. A proud moment of contributing towards a more sustainable future.\"",
       "assets/uploads/1798572221827.webp",
       "Awards"
     ],
     [
-      "Medical and health sciences learning",
-      "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "Learning"
+      "\"Prof. (Dr.) Dhirender Kaushik Receiving the Changemaker Award at the OneStage Sustainability Dialogue.\"",
+      "assets/uploads/1798572840172.webp",
+      "Awards"
     ],
     [
       "Research laboratory",
