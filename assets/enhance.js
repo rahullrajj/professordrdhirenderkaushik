@@ -85,6 +85,3 @@ document.querySelector('.subnav')?.remove()})();
 
 /* Photos chosen in the admin panel */
 (()=>{const s=document.createElement('style');s.textContent=Object.entries(window.SITE_CONTENT?.photos||{}).filter(x=>x[1]).map(([k,u])=>`body ${k}{background-image:url("${String(u).replace(/["\\\n<]/g,'')}")!important;background-size:cover!important}`).join('');document.head.append(s)})();
-
-/* Journey page timeline */
-if(document.body.dataset.page==='journey')document.body.append(Object.assign(document.createElement('script'),{src:'assets/journey.js'}));
