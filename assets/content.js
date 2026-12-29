@@ -381,7 +381,7 @@ window.SITE_CONTENT = {
     [
       "Leadership",
       "2",
-      "assets/professor-office.webp"
+      "assets/uploads/1798547836801.webp"
     ],
     [
       "Leadership",
