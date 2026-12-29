@@ -349,11 +349,10 @@ img.brand-mark,img.sf-mark{object-fit:cover;object-position:50% 8%;padding:0}
 
 /* About page: section photos */
 .cv-tabs .tabbar button:nth-child(1)::before{background:url(administration.webp) center/cover}
-[data-page=about] .cv-tabs .cv-list[data-list=administrative]::before{background:url(administration.webp) center/cover;grid-column:1/-1;grid-row:auto;width:100%;max-width:720px;justify-self:center;height:auto;min-height:0;aspect-ratio:16/9}
+[data-page=about] .cv-tabs .cv-list[data-list=administrative]::before{background:url(administration.webp) center/cover}
 .cv-tabs .tabbar button:nth-child(2)::before{background:url(professional-bodies.webp) center/cover}
-[data-page=about] .cv-tabs .cv-list[data-list=professionalBodies]::before{background:url(professional-bodies.webp) center/cover;grid-column:1/-1;grid-row:auto;width:100%;max-width:720px;justify-self:center;height:auto;min-height:0;aspect-ratio:16/9}
+[data-page=about] .cv-tabs .cv-list[data-list=professionalBodies]::before{background:url(professional-bodies.webp) center/cover}
 .cv-tabs .tabbar button:nth-child(3)::before{background:url(conferences.webp) center/cover}
-[data-page=about] .cv-tabs .cv-list[data-list=conferences]::before{background:url(conferences.webp) center/cover;grid-column:1/-1;grid-row:auto;width:100%;max-width:720px;justify-self:center;height:auto;min-height:0;aspect-ratio:16/9}
+[data-page=about] .cv-tabs .cv-list[data-list=conferences]::before{background:url(conferences.webp) center/cover}
 .cv-tabs .tabbar button:nth-child(4)::before{background:url(visits-abroad.webp) center/cover}
-[data-page=about] .cv-tabs .cv-list[data-list=visits]::before{background:url(visits-abroad.webp) center/cover;grid-column:1/-1;grid-row:auto;width:100%;max-width:720px;justify-self:center;height:auto;min-height:0;aspect-ratio:16/9}
-[data-page=about] .cv-tabs .cv-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+[data-page=about] .cv-tabs .cv-list[data-list=visits]::before{background:url(visits-abroad.webp) center/cover}
