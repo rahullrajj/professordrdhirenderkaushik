@@ -278,15 +278,14 @@ window.SITE_CONTENT = {
     "Former Chairman, Boards of Studies in Pharmacy, Neurosciences, Engineering & Technology, and Public Health, Gurugram University"
   ],
   "professionalBodies": [
-    "Organizing Secretary, 69th Indian Pharmaceutical Congress",
+    "Organizing Secretary, 69th Indian Pharmaceutical Congress, Chandigarh (2017-)",
     "Vice-President, Association of Pharmaceutical Teachers of India (2016–18)",
     "Vice-President, Indian Pharmacy Graduates Association (2016–19)",
     "President, APTI Haryana State Branch (2013–16)",
     "Financial Secretary, Indian Pharmacological Society (2016–19)",
     "Subject Expert, Central Council for Research in Homoeopathy",
     "Subject Expert Evaluator, Central Council for Research in Unani Medicine",
-    "Registered Pharmacist, Haryana State Pharmacy Council",
-    "Life Member: IPA, IPS, APTI, IPGA, APPI and SFE"
+    "Registered Pharmacist, Haryana State Pharmacy Council"
   ],
   "conferences": [
     "International Conference on Emerging Trends in Health, Environment and Sustainability (ETHES-2026), March 2026",
