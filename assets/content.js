@@ -155,11 +155,11 @@ window.SITE_CONTENT = {
   "blogs": [
     [
       "Toxicology",
-      "Emerging Trends in Health, Environment and Sustainability",
-      "ETHES-2026, an international conference organized in March 2026.",
+      "Understanding Toxicology: The Science of Chemical Exposure, Toxic Effects and Human Health",
+      "This blog explores the science of toxicology, focusing on how chemicals, drugs, and harmful substances affect the human body. It highlights the importance of understanding toxic exposure, identifying harmful effects, and studying ways to prevent and manage toxicity. Toxicology plays an important role in healthcare, medical research, drug safety, and public health.",
       "March 2026",
       "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "<h2>ETHES-2026 was an international conference on Emerging Trends in Health, Environment and Sustainability, organized in March 2026.</h2>",
+      "<h1>Understanding Toxicology: Its Role in Health, Safety and Medical Research</h1><h2>Introduction</h2><h2><p>Toxicology is the scientific study of how chemicals, drugs, and harmful substances affect living organisms. It helps researchers understand how exposure to different substances can impact the human body and overall health.</p></h2><h2>Importance of Toxicology in Healthcare</h2><h2><p>Toxicology plays an important role in modern healthcare and medical research. It helps identify harmful substances, understand their effects, and evaluate the safety of medicines, chemicals, and everyday products. This knowledge supports safer drug development and better patient care.</p></h2><h2>Toxicology and Medical Research</h2><h2><p>An important area of toxicology is studying how the body responds to different levels of exposure. Researchers examine the effects of substances on organs, tissues, and biological systems to identify potential health risks and improve safety measures.</p></h2><h2>Conclusion</h2><h2><p>Toxicology contributes significantly to medical science, pharmaceutical research, and public health. By improving our understanding of harmful substances, it helps promote safer environments, better healthcare practices, and improved health outcomes.</p></h2>",
       "emerging-trends-in-health-environment-and-sustainability"
     ],
     [
