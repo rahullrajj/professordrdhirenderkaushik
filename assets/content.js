@@ -264,7 +264,7 @@ window.SITE_CONTENT = {
     ],
     [
       "Editorial & Research",
-      "Chief Editor, International Journal Toxicological & Pharmacological Research. Guide to Ph.D. and M.Pharm. researchers."
+      "Chief Editor, International Journal Toxicological & Pharmacological Research."
     ]
   ],
   "administrative": [
