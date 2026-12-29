@@ -5,7 +5,7 @@ window.SITE_CONTENT = {
   "institution": "Gurugram University, Gurugram, Haryana",
   "email": "dkaushik.apti@gmail.com",
   "heroText": "Research, education and academic leadership shaped by scientific curiosity and a commitment to meaningful discovery.",
-  "biography": "Prof. (Dr.) Dhirender Kaushik is a Professor in the Department of Pharmaceutical Sciences, Gurugram University, Gurugram. He holds a Ph.D. from Kurukshetra University on the phytochemical and pharmacological evaluation of Pinus roxburghii Sarg., with 23 years of research experience.",
+  "biography": "Dr. Dhirender Kaushik is a Professor in the Department of Pharmaceutical Sciences, Gurugram University, Gurugram. He holds a Ph.D. from Kurukshetra University on the phytochemical and pharmacological evaluation of Pinus roxburghii Sarg., with 23 years of research experience.",
   "aboutText": "He has guided 4 Ph.D. scholars to their degrees and 81 M.Pharm. projects, and 4 more scholars are pursuing their Ph.D. He has served Gurugram University as Dean of three faculties, Department Chairperson and Controller of Examinations.",
   "facts": [
     [
@@ -490,5 +490,7 @@ window.SITE_CONTENT = {
       "Contact",
       "contact.html"
     ]
-  ]
+  ],
+  "ui": {},
+  "photos": {}
 };
