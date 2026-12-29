@@ -163,7 +163,7 @@ window.SITE_CONTENT = {
       "emerging-trends-in-health-environment-and-sustainability"
     ],
     [
-      "Conference",
+      "Pharmaceutical Sceinces",
       "Communicating Traditional Knowledge",
       "CDTK-2024, an international conference on traditional knowledge.",
       "November 2024",
@@ -172,7 +172,7 @@ window.SITE_CONTENT = {
       "communicating-traditional-knowledge"
     ],
     [
-      "Event",
+      "Pharmaceutical Sceinces",
       "International Science Conclave",
       "Science Conclave and Agro-Tech Expo.",
       "March 2023",
@@ -181,7 +181,7 @@ window.SITE_CONTENT = {
       "international-science-conclave"
     ],
     [
-      "Congress",
+      "Pharmacology",
       "69th Indian Pharmaceutical Congress",
       "Prof. Kaushik served as Organizing Secretary.",
       "December 2017",
