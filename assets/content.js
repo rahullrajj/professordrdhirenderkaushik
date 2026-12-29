@@ -272,7 +272,7 @@ window.SITE_CONTENT = {
     "In-charge, offsite campus SEART, Gurugram and RACE, Sidhrawali",
     "Member, Kurukshetra University and Gurugram University",
     "Member, Academic Council; former Member, Executive Council, Gurugram University",
-    "Former Chairperson, Department of Pharmaceutical Sciences",
+    "Former Chairperson, Department of Pharmaceutical Sciences, Gurugram University",
     "Former Controller of Examinations",
     "Chairman, Building Advisory Committee",
     "Former Chairman, Boards of Studies in Pharmacy, Neurosciences, Engineering & Technology, and Public Health"
