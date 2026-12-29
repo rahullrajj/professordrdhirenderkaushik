@@ -372,3 +372,6 @@ img.brand-mark,img.sf-mark{object-fit:cover;object-position:50% 8%;padding:0}
 @media(max-width:900px){.sf-main{grid-template-columns:1fr;gap:26px}.sf-main h4{height:auto;margin-bottom:14px}}
 .to-top{font-size:0;display:grid;place-items:center;padding:0}
 .to-top::after{content:"\2191";font-size:24px;line-height:1}
+
+/* Contact photo inside the circle */
+[data-page=contact] .contact-panel::before{content:"";display:block;box-sizing:border-box;width:150px;height:150px;margin:0 0 20px;border:3px solid #e5bd59;border-radius:50%;background:url(professor-office.webp) center 8%/cover no-repeat,url(dhirender-kaushik.webp) center 8%/cover no-repeat}
