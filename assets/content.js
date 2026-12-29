@@ -183,9 +183,9 @@ window.SITE_CONTENT = {
   ],
   "media": [
     [
-      "Prof. (Dr.) Dhirender Kaushik",
-      "assets/uploads/1798480229290.webp",
-      "Profile"
+      "Taxicology",
+      "assets/uploads/1798571305143.webp",
+      "Taxicology"
     ],
     [
       "Medical and health sciences learning",
