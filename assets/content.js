@@ -163,7 +163,7 @@ window.SITE_CONTENT = {
       "understanding-toxicology-the-science-of-chemical-exposure-to"
     ],
     [
-      "Pharmaceutical Sceinces",
+      "Pharmaceutical Sciences",
       "Understanding Toxicology: The Science of Chemical Exposure, Toxic Effects and Human Health",
       "CDTK-2024, an international conference on traditional knowledge.",
       "November 2024",
