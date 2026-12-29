@@ -155,7 +155,7 @@ window.SITE_CONTENT = {
   "blogs": [
     [
       "Toxicology",
-      "Understanding Toxicology: The Science of Chemical Exposure, Toxic Effects and Human Health",
+      "Understanding Toxicology: The Science of Chemical Exposure, Toxic Effects and Human Health.",
       "This blog explores the science of toxicology, focusing on how chemicals, drugs, and harmful substances affect the human body. ",
       "March 2026",
       "https://images.pexels.com/photos/34212681/pexels-photo-34212681.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -163,7 +163,7 @@ window.SITE_CONTENT = {
       "understanding-toxicology-the-science-of-chemical-exposure-to"
     ],
     [
-      "Pharmaceutical Sceinces",
+      "Pharmaceutical Sciences",
       "International Science Conclave",
       "Science Conclave and Agro-Tech Expo.",
       "March 2023",
