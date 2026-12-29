@@ -1,4 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Website Admin</title><link rel="stylesheet" href="assets/admin.css?v=24"></head><body>
-<header><b>Website Admin</b><input id="find" type="search" placeholder="Is page mein khojein…"><span id="count"></span><button id="dl">Download changes</button><button id="pub" class="main">Publish</button></header>
-<div class="wrap"><nav id="menu"></nav><main><span id="msg">1) Login karein  2) Badlav karein  3) “Publish” dabayein.</span><details id="loginbox" open><summary>Login (sirf publish aur photo upload ke liye)</summary><label>GitHub repository (username/repo)<input id="repo"></label><label><span>GitHub access token</span><input id="token" type="password" autocomplete="off"></label><button id="login" class="main">Login</button></details><div id="view"></div></main></div>
-<script src="assets/content.js"></script><script src="assets/admin.js?v=24"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Website Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jodit@4.2.47/es2021/jodit.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f3f6f9;color:#082e4c}[hidden]{display:none!important}
+input,textarea{width:100%;padding:10px;border:1px solid #c9d6e0;border-radius:8px;font:inherit;background:#fff}label{display:block;font-weight:600;font-size:13px;margin-top:12px}
+button{padding:8px 14px;border:1px solid #c9d6e0;border-radius:8px;background:#fff;color:#082e4c;font:inherit;cursor:pointer}.gold{background:#e5bd59;border-color:#e5bd59;font-weight:700}
+.box{background:#fff;border:1px solid #e0e8ee;border-radius:12px;padding:18px;margin-bottom:16px}
+#gate{max-width:440px;margin:8vh auto;padding:0 14px}#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{background:#082e4c;padding:16px 10px;position:sticky;top:0;height:100vh}nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#dce8f2;margin:2px 0}nav button.on{background:#e5bd59;color:#082e4c;font-weight:700}
+header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #e0e8ee;padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header h2{margin:0 auto 0 0;font-size:19px}
+#view{max-width:900px;padding:20px 24px}summary{cursor:pointer;font-weight:700}h3{margin:0 0 4px;font-size:17px}.hint{color:#607789;font-size:13px;margin:0}
+.item{border:1px solid #e0e8ee;border-radius:10px;padding:12px;margin-top:12px}.acts{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.pic{display:flex;gap:12px;align-items:center;margin-top:6px}.pic img{width:120px;height:80px;object-fit:cover;border-radius:8px;background:#eef2f5}
+.bar{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.ed{min-height:280px;border:1px solid #c9d6e0;border-radius:8px;padding:14px;overflow:auto}.ed img{max-width:100%}
+#msg,#msg2{font-weight:600}
+@media(max-width:760px){#app{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;padding:8px;position:static;height:auto}nav button{width:auto;white-space:nowrap}}
+</style></head><body>
+<div id="gate" class="box"><h2>Website Admin</h2><p class="hint">Login karne ke baad hi editing khulegi.</p><label>Repository (username/repo)<input id="repo"></label><label>Access token<input id="token" type="password" autocomplete="off"></label><p><button id="login" class="gold">Login</button></p><div id="msg"></div></div>
+<div id="app" hidden><nav id="nav"></nav><div><header><h2 id="title"></h2><span id="msg2"></span><a href="index.html" target="_blank">View website</a><button id="down">Backup</button><button id="pub" class="gold">Publish to website</button></header><main id="view"></main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/jodit@4.2.47/es2021/jodit.min.js"></script><script src="assets/content.js"></script><script src="assets/admin.js"></script></body></html>
