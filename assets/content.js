@@ -273,9 +273,9 @@ window.SITE_CONTENT = {
     "Member, Kurukshetra University and Gurugram University",
     "Member, Academic Council; former Member, Executive Council, Gurugram University",
     "Former Chairperson, Department of Pharmaceutical Sciences, Gurugram University",
-    "Former Controller of Examinations",
-    "Chairman, Building Advisory Committee",
-    "Former Chairman, Boards of Studies in Pharmacy, Neurosciences, Engineering & Technology, and Public Health"
+    "Former Controller of Examinations, Gurugram University",
+    "Chairman, Building Advisory Committee, Gurugram University",
+    "Former Chairman, Boards of Studies in Pharmacy, Neurosciences, Engineering & Technology, and Public Health, Gurugram University"
   ],
   "professionalBodies": [
     "Organizing Secretary, 69th Indian Pharmaceutical Congress",
