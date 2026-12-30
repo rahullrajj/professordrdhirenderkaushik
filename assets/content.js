@@ -164,12 +164,12 @@ window.SITE_CONTENT = {
     ],
     [
       "Pharmaceutical Sciences",
-      "International Science Conclave",
-      "Science Conclave and Agro-Tech Expo.",
+      "The Role of Pharmaceutical Sciences in Advancing Modern Medicine and Healthcare",
+      "Pharmaceutical Sciences focus on medicine development, drug research, and improving healthcare through scientific innovation.",
       "March 2023",
-      "https://images.pexels.com/photos/14797915/pexels-photo-14797915.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "The International Science Conclave and Agro-Tech Expo was organized in March 2023.",
-      "international-science-conclave"
+      "assets/uploads/1798609171875.webp",
+      "<h2><strong>Introduction</strong></h2><p>Pharmaceutical Sciences play an important role in modern healthcare by focusing on the discovery, development, and improvement of medicines. This field combines science and research to make treatments safer and more effective.</p><h2><strong>Importance of Pharmaceutical Sciences</strong></h2><p>Pharmaceutical Sciences help in understanding how medicines work, how they affect the human body, and how their quality can be maintained. Research in this field supports the development of better treatments for various health conditions.</p><h2><strong>Role of Research and Innovation</strong></h2><p>Continuous research and technological advancements are improving drug development and pharmaceutical practices. New discoveries help researchers develop innovative medicines and improve patient care.</p><h2><strong>Conclusion</strong></h2>Pharmaceutical Sciences are essential for the future of healthcare. Through research, innovation, and scientific knowledge, this field continues to contribute to safer medicines and better health outcomes.The International Science Conclave and Agro-Tech Expo was organized in March 2023.",
+      "the-role-of-pharmaceutical-sciences-in-advancing-modern-medi"
     ],
     [
       "Pharmacology",
