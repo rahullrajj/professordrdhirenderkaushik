@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Website Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jodit@4.2.47/es2021/jodit.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f3f6f9;color:#082e4c}[hidden]{display:none!important}
+input,textarea{width:100%;padding:10px;border:1px solid #c9d6e0;border-radius:8px;font:inherit;background:#fff}label{display:block;font-weight:600;font-size:13px;margin-top:12px}
+button{padding:8px 14px;border:1px solid #c9d6e0;border-radius:8px;background:#fff;color:#082e4c;font:inherit;cursor:pointer}.gold{background:#e5bd59;border-color:#e5bd59;font-weight:700}
+.box{background:#fff;border:1px solid #e0e8ee;border-radius:12px;padding:18px;margin-bottom:16px}
+#gate{max-width:440px;margin:8vh auto;padding:0 14px}#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{background:#082e4c;padding:16px 10px;position:sticky;top:0;height:100vh}nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#dce8f2;margin:2px 0}nav button.on{background:#e5bd59;color:#082e4c;font-weight:700}
+header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #e0e8ee;padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header h2{margin:0 auto 0 0;font-size:19px}
+#view{max-width:900px;padding:20px 24px}summary{cursor:pointer;font-weight:700}h3{margin:0 0 4px;font-size:17px}.hint{color:#607789;font-size:13px;margin:0}
+.item{border:1px solid #e0e8ee;border-radius:10px;padding:12px;margin-top:12px}.acts{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.pic{display:flex;gap:12px;align-items:center;margin-top:6px}.pic img{width:120px;height:80px;object-fit:cover;border-radius:8px;background:#eef2f5}
+.bar{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.ed{min-height:280px;border:1px solid #c9d6e0;border-radius:8px;padding:14px;overflow:auto}.ed img{max-width:100%}
+#msg,#msg2{font-weight:600}
+@media(max-width:760px){#app{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;padding:8px;position:static;height:auto}nav button{width:auto;white-space:nowrap}}
+.tools{display:flex;justify-content:space-between;margin-bottom:12px}.big input{font-size:22px;font-weight:700}
+.post{display:flex;gap:14px;align-items:center;border-top:1px solid #e0e8ee;padding:12px 0}.post>div{flex:1}.post p{margin:0}.post img{width:90px;height:62px;object-fit:cover;border-radius:8px;background:#eef2f5}
+.pv{width:min(860px,94vw);max-height:92vh;padding:0;border:0;border-radius:18px}.pv .shut{position:sticky;top:10px;float:right;margin:10px 10px -50px 0}.cover{display:block;width:100%;max-height:420px;object-fit:cover}.inner{padding:28px clamp(18px,5vw,50px)}
+.meta{color:#a17c24;font-weight:700;text-transform:uppercase;font-size:13px}.pv h1{font:700 32px/1.25 Georgia,serif;border-bottom:3px solid #e5bd59;padding-bottom:16px}.text{font-size:17px;line-height:1.75;overflow-wrap:break-word}.text img{max-width:100%;height:auto}.text td{border:1px solid #c9d6e0;padding:6px}
+</style></head><body>
+<div id="gate" class="box"><h2>Website Admin (new)</h2><p class="hint">Login karne ke baad hi editing khulegi.</p><label>Repository (username/repo)<input id="repo"></label><label>Access token<input id="token" type="password" autocomplete="off"></label><p><button id="login" class="gold">Login</button></p><div id="msg"></div></div>
+<div id="app" hidden><nav id="nav"></nav><div><header><h2 id="title"></h2><span id="msg2"></span><a href="index.html" target="_blank">View website</a><button id="down">Backup</button><button id="pub" class="gold">Publish to website</button></header><main id="view"></main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/jodit@4.2.47/es2021/jodit.min.js"></script><script>
+addEventListener("error",e=>{if(e.message)document.getElementById("msg").textContent="Error: "+e.message});
+</script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
+let C=window.SITE_CONTENT,sha,dirty=false,page=0;
+const say=t=>{$('msg').textContent=$('msg2').textContent=t},touch=()=>{dirty=true;say('Unpublished changes')};
+const api=async(path,o={})=>{const r=await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/${path.startsWith('git/')?path:'contents/'+path}`,{...o,cache:'no-store',signal:AbortSignal.timeout(60000),headers:{Authorization:'Bearer '+$('token').value.replace(/[^\x21-\x7e]/g,''),Accept:'application/vnd.github+json'}});
+ if(!r.ok)throw Error({401:'Token galat ya expired hai.',403:'Token mein Read and write permission nahi hai.',404:'Repository ya file nahi mili.',409:'File GitHub par badal gayi hai. Backup lekar page reload karein.'}[r.status]||'GitHub error '+r.status);return r.json()};
+const b64=b=>{let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
+async function upload(f){say('Photo upload ho rahi hai…');
+ const im=await createImageBitmap(f).catch(()=>{throw Error('Yeh photo nahi khuli. JPG, PNG ya WebP chunein.')}),k=Math.min(1,1600/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/webp',.85)),path=`assets/uploads/${Date.now()}.${blob.type.split('/')[1]}`;
+ await api(path,{method:'PUT',body:JSON.stringify({message:'Upload photo',content:b64(new Uint8Array(await blob.arrayBuffer()))})});
+ say('Photo upload ho gayi. Ab Publish dabayein.');return path}
+const pick=done=>{const i=el('input',{type:'file',accept:'image/*'});i.onchange=async()=>{try{if(i.files[0])done(await upload(i.files[0]),i.files[0])}catch(e){say(e.message)}};i.click()};
+const local={};
+function photo(get,set,label='Photo'){const img=el('img',{src:local[get()]||get()||'',alt:''});
+ return el('div',{},el('label',{textContent:label}),el('div',{className:'pic'},img,el('button',{type:'button',textContent:'Change photo',onclick:()=>pick((p,f)=>{local[p]=img.src=URL.createObjectURL(f);set(p);touch()})})))}
+function input(o,k,label,long){const i=el(long?'textarea':'input',{value:o[k]??''});if(long)i.rows=3;i.oninput=()=>{o[k]=i.value;touch()};return el('label',{textContent:label},i)}
+const card=(sec,n)=>C.cardPhotos.find(r=>r[0]===sec&&r[1]===String(n));
+const setCard=(sec,n,v)=>{const r=card(sec,n);r?r[2]=v:C.cardPhotos.push([sec,String(n),v])};
+function category(row){const s=el('select',{style:'width:100%;padding:10px;border:1px solid #c9d6e0;border-radius:8px;font:inherit;background:#fff'});
+ const fill=()=>{const v=row[0]||'';s.replaceChildren(el('option',{value:'',textContent:'-- Category chunein --'}),...[...new Set([...C.blogCategories,v])].filter(Boolean).map(c=>el('option',{value:c,textContent:c})));s.value=v};
+ fill();s.onfocus=fill;s.onchange=()=>{row[0]=s.value;touch()};return el('label',{textContent:'Category'},s)}
+function editor(row){const t=el('textarea',{rows:12}),box=el('div',{},el('label',{textContent:'Poora article'}),t);
+ const old=row[5]||'';t.value=!old||old.trim().startsWith('<')?old:old.split('\n').map(x=>'<p>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>').join('');
+ t.oninput=()=>{row[5]=t.value;touch()};
+ box.start=()=>{if(box.ed||!window.Jodit)return;box.ed=Jodit.make(t,{height:460,toolbarAdaptive:false,removeButtons:['video','file','ai-commands','ai-assistant','print','about','preview'],askBeforePasteHTML:false,askBeforePasteFromWord:false,defaultActionOnPaste:'insert_as_html',uploader:{insertImageAsBase64URI:true}});
+  let last=box.ed.value;box.ed.events.on('change',v=>{if(v!==last){last=v;row[5]=v;touch()}})};
+ return box}
+async function uploadPasted(){for(const row of C.blogs){if(!String(row[5]).includes('data:image'))continue;
+ const d=new DOMParser().parseFromString(row[5],'text/html');
+ for(const im of d.querySelectorAll('img[src^="data:image"]'))im.setAttribute('src',await upload(await(await fetch(im.getAttribute('src'))).blob()));
+ row[5]=d.body.innerHTML}}
+function list(title,key,cols,o={}){const rows=C[key],box=el('section',{className:'box'},el('h3',{textContent:title}),el('p',{className:'hint',textContent:o.hint||''}));
+ const swap=(a,b)=>{[rows[a],rows[b]]=[rows[b],rows[a]];if(o.sec){const x=card(o.sec,a+1)?.[2]||'',y=card(o.sec,b+1)?.[2]||'';setCard(o.sec,a+1,y);setCard(o.sec,b+1,x)}};
+ rows.forEach((row,n)=>{const it=el(o.fold?'details':'div',{className:'item'});
+  if(o.fold)it.append(el('summary',{textContent:row[1]||'New post'}));
+  if(!cols){const f=input(rows,n,key==='blogCategories'?'Category ka naam':'Entry '+(n+1));if(key==='blogCategories'){const i=f.querySelector('input');let old=row;i.onchange=()=>{if(old)C.blogs.forEach(b=>{if(b[0]===old)b[0]=i.value});old=i.value}}it.append(f)}
+  else cols.forEach((c,j)=>{if(!c)return;it.append(c==='Category'&&key==='blogs'?category(row):c[0]==='!'?photo(()=>row[j],v=>row[j]=v,c.slice(1)):input(row,j,c.replace('*',''),c.includes('*')))});
+  if(o.fold){const e=editor(row);it.append(e);it.ontoggle=()=>{if(it.open)e.start()}}
+  if(o.sec)it.append(photo(()=>card(o.sec,n+1)?.[2],v=>setCard(o.sec,n+1,v),'Card photo'));
+  const act=(t,fn)=>el('button',{type:'button',textContent:t,onclick:()=>{fn();touch();draw()}}),a=el('div',{className:'acts'});
+  if(n)a.append(act('↑',()=>swap(n,n-1)));if(n<rows.length-1)a.append(act('↓',()=>swap(n,n+1)));
+  let sure=false;const del=el('button',{type:'button',textContent:'Delete',onclick:()=>{if(!sure){sure=true;del.textContent='Pakka delete?';return}for(let i=n;i<rows.length-1;i++)swap(i,i+1);rows.pop();touch();draw()}});a.append(del);it.append(a);box.append(it)});
+ const add=el('p',{},el('button',{type:'button',className:'gold',textContent:o.fold?'+ Nayi blog post likhein':'+ Naya add karein',onclick:()=>{const r=cols?Array(cols.length).fill(''):'';o.top?rows.unshift(r):rows.push(r);touch();
+  if(o.fold)$('view').querySelectorAll('details').forEach(d=>d.open=false);draw();
+  if(o.fold){const d=$('view').querySelector('details');d.open=true;d.scrollIntoView()}}}));
+ o.fold?box.insertBefore(add,box.children[2]||null):box.append(add);return box}
+const fields=(title,arr)=>el('section',{className:'box'},el('h3',{textContent:title}),...arr.map(([k,l,long])=>input(C,k,l,long)));
+let cur=null,jed=null;
+const btn=(t,fn,cls='')=>el('button',{type:'button',textContent:t,className:cls,onclick:fn});
+function preview(r){const d=new DOMParser().parseFromString(r[5]||'','text/html');d.querySelectorAll('script,iframe,object').forEach(n=>n.remove());d.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(a.name.startsWith('on'))n.removeAttribute(a.name)}));
+ const text=el('div',{className:'text'});text.append(...d.body.childNodes);const m=el('dialog',{className:'pv'});
+ m.append(btn('Band karein',()=>m.remove(),'shut'),...(r[4]?[el('img',{className:'cover',src:local[r[4]]||r[4]})]:[]),el('div',{className:'inner'},el('p',{className:'meta',textContent:[r[0],r[3]].filter(Boolean).join(' · ')}),el('h1',{textContent:r[1]||'(Title likhein)'}),text));document.body.append(m);m.showModal()}
+function blogScreen(){const rows=C.blogs;
+ if(cur!==null){const r=rows[cur],e=editor(r),title=input(r,1,'Title');title.className='big';setTimeout(()=>{e.start();jed=e.ed});
+  return[el('div',{className:'tools'},btn('← Sabhi posts',()=>{cur=null;draw()}),btn('Preview dekhein',()=>preview(r),'gold')),
+   el('section',{className:'box'},title,category(r),input(r,3,'Date (jaise March 2026)'),input(r,2,'Short summary (card par dikhega)',1),photo(()=>r[4],v=>r[4]=v,'Cover photo (article mein sabse upar)')),el('section',{className:'box'},e)]}
+ const box=el('section',{className:'box'},btn('+ Nayi blog post likhein',()=>{rows.unshift(['','','','','','']);cur=0;touch();draw()},'gold'));
+ rows.forEach((r,n)=>{let sure=false;const del=btn('Delete',()=>{if(!sure){sure=true;del.textContent='Pakka delete?';return}rows.splice(n,1);touch();draw()});
+  box.append(el('div',{className:'post'},el('img',{src:local[r[4]]||r[4]||'',alt:''}),el('div',{},el('b',{textContent:r[1]||'(bina title)'}),el('p',{className:'hint',textContent:[r[0]||'No category',r[3]].filter(Boolean).join(' · ')})),btn('Edit',()=>{cur=n;draw();scrollTo(0,0)}),del))});
+ return[box,list('Blog categories','blogCategories',null,{hint:'Yeh Blog page par hamesha dikhengi.'})]}
+const PAGES={'index.html':'Home','about.html':'About','journey.html':'Journey','publications.html':'Publications','blog.html':'Blog','media.html':'Media','contact.html':'Contact'},found={};
+function headings(){C.texts??={};return Object.entries(PAGES).map(([f,name])=>{const d=el('details',{className:'box'},el('summary',{textContent:name+' page ka text aur photos'}));
+ const fill=()=>{const map=C.texts[f]??={};d.querySelectorAll(':scope>:not(summary)').forEach(x=>x.remove());const pics=((C.images??={})[f]??={});found.img[f].forEach((src,n)=>d.append(photo(()=>pics[src]||src,v=>pics[src]=v,'Photo '+(n+1))));found[f].forEach(t=>{const i=el('input',{value:map[t]??t});i.oninput=()=>{if(i.value.trim()&&i.value!==t)map[t]=i.value;else delete map[t];touch()};d.append(el('label',{textContent:t},i))})};
+ d.ontoggle=async()=>{if(!d.open)return;try{if(!found[f]){say('Loading…');const r=await api(f),doc=new DOMParser().parseFromString(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))),'text/html');
+   const set=new Set();const w=doc.createTreeWalker(doc.body,4);while(w.nextNode()){const x=w.currentNode,t=x.nodeValue.trim();if(t.length>1&&!x.parentElement.closest('script,style,noscript'))set.add(t)}found[f]=[...set];(found.img??={})[f]=[...new Set([...doc.querySelectorAll('img[src]')].map(n=>n.getAttribute('src')).filter(Boolean))];say('')}fill()}catch(e){say(e.message)}};return d})}
+function blank(){for(const k of ['facts','interests','qualifications','approach','roles','phd','journey','administrative','professionalBodies','conferences','visits','publications','media','blogCategories'])if((C[k]||[]).some(r=>![].concat(r).join('').trim()))return k}
+const pages=[
+['1. Profile & Contact',()=>[fields('Basic details',[['name','Naam'],['role','Designation'],['institution','Institution'],['email','Email']]),el('section',{className:'box'},photo(()=>C.portrait,v=>C.portrait=v,'Main photo'))]],
+['2. Home',()=>[fields('Intro',[['heroText','Intro line',1],['aboutText','About text',1]]),list('Numbers','facts',['Number','Label'],{sec:'Contributions'}),list('Research interests','interests',['No.','Title','Details*'],{sec:'Research Interests'})]],
+['3. About',()=>[fields('Biography',[['biography','Biography',1]]),list('Qualifications','qualifications',['Degree','University / year','Details*'],{sec:'Qualifications'}),list('Teaching approach','approach',['No.','Title','Details*'],{sec:'Teaching'}),list('Leadership & mentorship','roles',['Title','Details*'],{sec:'Leadership'}),list('Ph.D. guided','phd',['Scholar · Year','Thesis*'])]],
+['4. Journey',()=>[list('Professional journey','journey',['Title','Details*']),list('Administrative experience','administrative'),list('Professional bodies','professionalBodies'),list('Conferences organized','conferences'),list('Academic visits','visits')]],
+['5. Publications',()=>[list('Publications','publications',['Year','Title','Journal','Link'],{top:1})]],
+['6. Blog',blogScreen],
+['7. Media',()=>[list('Media gallery','media',['Title','!Photo','Category'])]],
+['8. Har page ka text',headings]];
+function draw(){if(jed){jed.destruct();jed=null}const open=[...$('view').querySelectorAll('details')].map(d=>d.open),y=scrollY;$('nav').replaceChildren(...pages.map((p,i)=>el('button',{textContent:p[0],className:i===page?'on':'',onclick:()=>{page=i;cur=null;$('view').replaceChildren();draw();scrollTo(0,0)}})));$('title').textContent=pages[page][0];$('view').replaceChildren(...pages[page][1]());$('view').querySelectorAll('details').forEach((d,i)=>d.open=!!open[i]);scrollTo(0,y)}
+$('login').onclick=async()=>{try{say('Loading…');const f=await api('assets/content.js'),w={},data=f.content||(await api('git/blobs/'+f.sha)).content;new Function('window',new TextDecoder().decode(Uint8Array.from(atob(data.replace(/\s/g,'')),c=>c.charCodeAt(0))))(w);C=w.SITE_CONTENT;C.cardPhotos??=[];C.blogCategories??=[...new Set((C.blogs||[]).map(b=>b[0]).filter(Boolean))];sha=f.sha;localStorage.setItem('repo',$('repo').value);$('gate').hidden=true;$('app').hidden=false;say('');draw()}catch(e){say(e.name==='TimeoutError'||e.name==='TypeError'?'GitHub tak connection nahi ho paya ('+e.message+'). Internet ya ad blocker check karein.':e.message)}};
+const file=()=>'/* Edit from admin.html */\nwindow.SITE_CONTENT = '+JSON.stringify(C,null,2)+';\n';
+$('pub').onclick=async()=>{try{if((C.blogs||[]).some(r=>!String(r[1]).trim()))return say('Ek blog post ka Title khaali hai. Pehle title likhein.');if(jed&&cur!==null&&jed.value!==(C.blogs[cur][5]||''))C.blogs[cur][5]=jed.value;const k=blank();if(k)return say('Ek khaali entry hai ('+k+'). Use bharein ya delete karein.');$('pub').disabled=true;say('Publishing…');await uploadPasted();const r=await api('assets/content.js',{method:'PUT',body:JSON.stringify({message:'Update website content',sha,content:b64(new TextEncoder().encode(file()))})});sha=r.content.sha;dirty=false;say('Saved ✓ 1-2 minute mein website update hogi.')}catch(e){say(e.message)}$('pub').disabled=false};
+$('down').onclick=()=>el('a',{href:URL.createObjectURL(new Blob([file()])),download:'content.js'}).click();
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+$('repo').value=localStorage.getItem('repo')||'';
+})();
+</script>
+</body></html>
