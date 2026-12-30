@@ -185,17 +185,17 @@ window.SITE_CONTENT = {
     [
       "\"Recognised with the prestigious OneStage Changemaker Award 2026 for exemplary leadership in advancing sustainability and inspiring collective action. A proud moment of contributing towards a more sustainable future.\"",
       "assets/uploads/1798572221827.webp",
-      "Awards"
+      "Awards & Recognition"
     ],
     [
       "\"Prof. (Dr.) Dhirender Kaushik Receiving the Changemaker Award at the OneStage Sustainability Dialogue.\"",
       "assets/uploads/1798572840172.webp",
-      "Awards"
+      "Awards & Recognition"
     ],
     [
-      "Research laboratory",
-      "assets/pharma-lab-hero.webp",
-      "Laboratory"
+      "\"Addressing the gathering at the OneStage Plastic Free Gurugram initiative, highlighting the importance of environmental responsibility, sustainable practices and collective efforts towards a cleaner future.\"",
+      "assets/uploads/1798608356942.webp",
+      "Leadership"
     ],
     [
       "\"Prof. (Dr.) Dhirender Kaushik with Faculty Members and Team During an Academic Gathering.\"",
@@ -203,19 +203,9 @@ window.SITE_CONTENT = {
       "Academic Events & Activities"
     ],
     [
-      "Scientific glassware",
-      "https://images.pexels.com/photos/8326474/pexels-photo-8326474.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "Laboratory"
-    ],
-    [
-      "Library and scholarship",
-      "https://images.pexels.com/photos/14819808/pexels-photo-14819808.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "Learning"
-    ],
-    [
-      "Pharmaceutical formulations",
-      "https://images.pexels.com/photos/7615415/pexels-photo-7615415.jpeg?auto=compress&cs=tinysrgb&w=900",
-      "Laboratory"
+      "\"Honoured with the Guest of Honour recognition at the School of Pharmacy, International University, acknowledging academic contributions and involvement in pharmaceutical education and research.\"",
+      "assets/uploads/1798608133426.webp",
+      "Awards & Recognition"
     ]
   ],
   "journey": [
