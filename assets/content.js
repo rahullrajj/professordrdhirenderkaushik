@@ -198,7 +198,7 @@ window.SITE_CONTENT = {
       "Laboratory"
     ],
     [
-      "\"Prof. (Dr.) Dhirender Kaushik with Faculty Members and Team During an Academic Gathering\"",
+      "\"Prof. (Dr.) Dhirender Kaushik with Faculty Members and Team During an Academic Gathering.\"",
       "assets/uploads/1798573267572.webp",
       "Academic Events & Activities"
     ],
