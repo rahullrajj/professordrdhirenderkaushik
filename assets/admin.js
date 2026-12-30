@@ -3,12 +3,11 @@ const $=id=>document.getElementById(id);
 const el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
 const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c});
 const say=t=>$('msg').textContent=t;
-const C=window.SITE_CONTENT||(window.SITE_CONTENT={});
-C.blogs??=[];C.publications??=[];C.media??=[];C.menu??=[ ['Home','index.html'],['About','about.html'],['Professional Journey','journey.html'],['Publications','publications.html'],['Blog','blog.html'],['Media','media.html'],['Contact','contact.html'] ];
+const C=window.SITE_CONTENT;
 C.menu??=[['Home','index.html'],['About','about.html'],['Professional Journey','journey.html'],['Publications','publications.html'],['Blog','blog.html'],['Media','media.html'],['Contact','contact.html']];
 const PAGES=[['index.html','Home'],['about.html','About'],['journey.html','Journey'],['publications.html','Publications'],['blog.html','Blog'],['media.html','Media'],['contact.html','Contact']];
-const COLS={menu:['Menu name','Link'],facts:['Number','Label'],qualifications:['Degree','Year / University','Details'],interests:['No.','Title','Details'],publications:['Year','Title','Journal','Link'],media:['Caption','Image','Category'],journey:['Title','Details'],roles:['Title','Details'],approach:['No.','Title','Details'],phd:['Scholar · Year','Thesis'],themes:['Theme / Topic','Details'],administrative:['Position / Responsibility','Institution / Period','Details'],professionalBodies:['Body / Association','Role / Membership','Year / Details'],conferences:['Conference / Event','Role / Location','Date / Details'],visits:['Country / Institution','Purpose','Year / Details'],researchProjects:['Project title','Role / Funding','Period / Details','Link'],books:['Year','Book title','Publisher','Link'],chapters:['Year','Chapter title','Book / Publisher','Link'],awards:['Year','Award / Recognition','Awarding body','Details'],memberships:['Association / Body','Membership / Role','Details'],lectures:['Lecture / Talk','Event / Institution','Date / Details'],mentorship:['Programme / Activity','Details'],videos:['Title','Video URL','Description'],testimonials:['Name / Designation','Quote','Organisation'],blogs:['Category','Title','Short text','Date','Image','Article','Page address (slug)','Meta title','Meta description','Meta keywords']};
-const NAMES={menu:'Top menu',facts:'Numbers',qualifications:'Qualifications',interests:'Research interests',publications:'Publications',media:'Gallery',journey:'Journey',roles:'Leadership',approach:'Teaching philosophy',phd:'Ph.D. guided',themes:'M.Pharm themes',blogs:'Blog posts',administrative:'Administrative experience',professionalBodies:'Professional bodies',conferences:'Conferences',visits:'Visits abroad',researchProjects:'Research projects',books:'Books',chapters:'Book chapters',awards:'Awards & honours',memberships:'Professional memberships',lectures:'Lectures & talks',mentorship:'Student mentorship',videos:'Videos',testimonials:'Testimonials',name:'Name',role:'Designation',institution:'Institution',email:'Email',heroText:'Home intro line',biography:'Biography',aboutText:'About text',portrait:'Main photo'};
+const COLS={menu:['Menu name','Link'],facts:['Number','Label'],qualifications:['Degree','Year / University','Details'],interests:['No.','Title','Details'],publications:['Year','Title','Journal','Link'],media:['Caption','Image','Category'],journey:['Title','Details'],roles:['Title','Details'],approach:['No.','Title','Details'],phd:['Scholar · Year','Thesis'],blogs:['Category','Title','Short text','Date','Image','Article','Page address (slug)','Meta title','Meta description','Meta keywords']};
+const NAMES={menu:'Top menu',facts:'Numbers',qualifications:'Qualifications',interests:'Research interests',publications:'Publications',media:'Gallery',journey:'Journey',roles:'Leadership',approach:'Teaching philosophy',phd:'Ph.D. guided',themes:'M.Pharm themes',blogs:'Blog posts',administrative:'Administrative experience',professionalBodies:'Professional bodies',conferences:'Conferences',visits:'Visits abroad',name:'Name',role:'Designation',institution:'Institution',email:'Email',heroText:'Home intro line',biography:'Biography',aboutText:'About text',portrait:'Main photo'};
 const IDS={metrics:'facts',interests:'interests',publications:'publications',roles:'roles',qualifications:'qualifications',journey:'journey',blogs:'blogs',media:'media'};
 const PHOTOS={facts:'Contributions',interests:'Research Interests',qualifications:'Qualifications',roles:'Leadership',approach:'Teaching'};
 const docs={},files={};let logged=false,view='index.html',tab='content';
@@ -36,42 +35,13 @@ function field(label,value,set,kind){
   i.oninput=()=>{set(i.value);pv.src=i.value;pv.hidden=!i.value};
   f.onchange=async()=>{if(!f.files[0])return;try{say('Uploading…');i.value=await upload(f.files[0]);i.oninput();say('Photo upload ho gayi. Publish dabayein.')}catch(e){say(e.message)}};w.append(pv,f)}
  return w}
-const clean=h=>{
- const d=new DOMParser().parseFromString(h,'text/html');
- d.querySelectorAll('script,style,iframe,object,embed,form, input,button').forEach(n=>n.remove());
- const allowedStyle=['color','background-color','font-size','font-family','font-weight','font-style','text-align','text-decoration','line-height','margin-left','margin-right'];
- d.body.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{
-  const k=a.name.toLowerCase(),v=a.value.trim();
-  if(k.startsWith('on')||k==='srcdoc'){n.removeAttribute(a.name);return;}
-  if(k==='style'){
-   const safe=v.split(';').map(x=>x.trim()).filter(Boolean).filter(rule=>{const i=rule.indexOf(':');if(i<1)return false;const prop=rule.slice(0,i).trim().toLowerCase(),val=rule.slice(i+1).trim();return allowedStyle.includes(prop)&&!/(url\s*\(|expression\s*\(|javascript:|behavior:)/i.test(val)}).join(';');
-   if(safe)n.setAttribute('style',safe);else n.removeAttribute('style');return;
-  }
-  if(['href','src'].includes(k)&&/^(\s*javascript:|\s*data:)/i.test(v)){n.removeAttribute(a.name);return;}
-  if(!['href','src','alt','title','target','rel','colspan','rowspan','width','height','class','style'].includes(k))n.removeAttribute(a.name);
- }));
- d.body.querySelectorAll('a[href]').forEach(a=>{a.setAttribute('rel','noopener noreferrer');if(a.getAttribute('target')==='_blank')a.setAttribute('target','_blank')});
- return d.body.innerHTML;
-};
+const clean=h=>{const d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('script,style,iframe,object').forEach(n=>n.remove());d.body.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{if(/^on|^style$/i.test(a.name)||/^\s*javascript:/i.test(a.value))n.removeAttribute(a.name)}));return d.body.innerHTML};
 function editor(value,set){
- const wrap=el('div',{className:'rte-wrap'}),label=el('div',{className:'rte-label',textContent:'BLOG ARTICLE · FORMATTED CONTENT'}),bar=el('div',{className:'rte-toolbar'});
- const box=el('div',{className:'rte',contentEditable:'true',spellcheck:true,innerHTML:clean(value||'')}),hint=el('div',{className:'editor-hint',textContent:'Formatting is saved as rich text. Use headings, paragraphs, lists, links, images and tables. Preview below matches the saved article content.'});
- const preview=el('div',{className:'preview-pane'}),previewTitle=el('h3',{textContent:'Live article preview'}),previewBody=el('div',{className:'preview-content'});preview.append(previewTitle,previewBody);preview.hidden=true;
- let savedRange=null;const remember=()=>{const sel=getSelection();if(sel&&sel.rangeCount)savedRange=sel.getRangeAt(0).cloneRange()};box.addEventListener('keyup',remember);box.addEventListener('mouseup',remember);box.addEventListener('input',()=>{set(clean(box.innerHTML));if(!preview.hidden)previewBody.innerHTML=clean(box.innerHTML)});
- const run=(cmd,arg)=>{box.focus();if(savedRange){const sel=getSelection();sel.removeAllRanges();sel.addRange(savedRange)}document.execCommand(cmd,false,arg??null);remember();set(clean(box.innerHTML));if(!preview.hidden)previewBody.innerHTML=clean(box.innerHTML)};
- const tool=(label,cmd,arg,title)=>{const b=btn(label,()=>{const x=typeof arg==='function'?arg():arg;if(typeof arg==='function'&&x===null)return;run(cmd,x)});b.title=title||label;bar.append(b)};
- tool('B','bold',null,'Bold');tool('I','italic',null,'Italic');tool('U','underline',null,'Underline');tool('S','strikeThrough',null,'Strikethrough');
- bar.append(el('span',{className:'tool-sep'}));
- const format=el('select',{title:'Text style'});[['Paragraph','p'],['Heading 1','h1'],['Heading 2','h2'],['Heading 3','h3'],['Quote','blockquote'],['Preformatted','pre']].forEach(([t,v])=>format.append(el('option',{value:v,textContent:t})));format.onchange=()=>run('formatBlock',format.value);bar.append(format);
- bar.append(el('span',{className:'tool-sep'}));tool('• List','insertUnorderedList');tool('1. List','insertOrderedList');tool('↤','outdent');tool('↦','indent');
- bar.append(el('span',{className:'tool-sep'}));tool('Left','justifyLeft');tool('Center','justifyCenter');tool('Right','justifyRight');
- bar.append(el('span',{className:'tool-sep'}));tool('Link','createLink',()=>{const u=prompt('Paste full link (https://…)');return u&&/^https?:\/\//i.test(u)?u:null});tool('Unlink','unlink');
- tool('Image','insertImage',()=>{const u=prompt('Image URL or website image path:');return u&&!/^\s*javascript:/i.test(u)?u:null});
- tool('Table','insertHTML',()=>'<table><tbody><tr><th>Heading</th><th>Heading</th></tr><tr><td>Text</td><td>Text</td></tr></tbody></table>');
- bar.append(el('span',{className:'tool-sep'}));tool('Undo','undo');tool('Redo','redo');tool('Clear','removeFormat');
- const actions=el('div',{className:'bar'},btn('Show preview',()=>{preview.hidden=!preview.hidden;if(!preview.hidden){previewBody.innerHTML=clean(box.innerHTML);actions.firstChild.textContent='Hide preview'}else actions.firstChild.textContent='Show preview'}));
- wrap.append(label,bar,box,hint,actions,preview);return wrap;
-}
+ const box=el('div',{className:'rte',contentEditable:'true',innerHTML:clean(value||'')}),bar=el('div',{className:'bar'}),save=()=>set(clean(box.innerHTML));box.oninput=save;
+ const cmd=(t,c,v)=>{const b=btn(t,()=>{box.focus();const x=typeof v==='function'?v():v;if(x!==null){document.execCommand(c,false,x);save()}});b.onmousedown=e=>e.preventDefault();bar.append(b)};
+ cmd('Bold','bold');cmd('Italic','italic');cmd('Heading','formatBlock','h2');cmd('Sub heading','formatBlock','h3');cmd('Paragraph','formatBlock','p');cmd('• List','insertUnorderedList');cmd('1. List','insertOrderedList');
+ cmd('Add link','createLink',()=>prompt('Pehle text select karein. Link (https://…):'));cmd('Remove link','unlink');cmd('Add image','insertImage',()=>prompt('Image ka link ya path:'));cmd('Undo','undo');
+ return el('div',{},el('label',{textContent:'Article'}),bar,box)}
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 const photoRow=(sec,n)=>{let r=C.cardPhotos?.find(x=>x[0]===sec&&+x[1]===n);return {value:r?.[2]||'',set:v=>{C.cardPhotos??=[];if(!r)C.cardPhotos.push(r=[sec,String(n),'']);r[2]=v;saveContent()}}};
 
@@ -156,11 +126,9 @@ v.replaceChildren(el('p',{textContent:'Loading…'}));
  const head=(t,s)=>[el('h2',{textContent:t}),el('p',{className:'hint',textContent:s})];
  if(cur==='photos'){v.replaceChildren(...head('Design photos','Background aur card ke peeche wali photos.'),...photos());return}
  if(cur==='texts'){v.replaceChildren(...head('Footer aur button texts','Jo text har page par fixed dikhta hai.'),texts());return}
- if(cur==='posts'){v.replaceChildren(...head('Blog studio','Create and format complete articles. Your headings, paragraphs, lists, links, images and text styling are retained in the published article.'),list('blogs'));v.querySelector('details').open=true;return}
- if(COLS[cur]){v.replaceChildren(...head(NAMES[cur]||cur,'Add, edit, reorder or remove entries. Changes are staged until you publish.'),list(cur));v.querySelector('details').open=true;return}
- if(cur==='settings'){C.siteSettings??={};v.replaceChildren(...head('Website settings','Manage core identity and contact details.'),el('div',{className:'card'},...['name','role','institution','email','siteUrl','portrait'].map(k=>field(NAMES[k]||k,C[k],x=>{C[k]=x;saveContent()},k==='portrait'?'image':''))));return}
+ if(cur==='posts'){v.replaceChildren(...head('Blog posts','Post kholein, edit karein. “+ Naya add karein” se nayi post banayein.'),list('blogs'));v.querySelector('details').open=true;return}
  if(cur==='common'){v.replaceChildren(el('h2',{textContent:'Header, footer aur profile'}),list('menu'),el('div',{className:'card'},...['name','role','institution','email','portrait'].map(k=>field(NAMES[k],C[k],x=>{C[k]=x;saveContent()},k==='portrait'?'image':''))));return}
- if(cur==='seo'||cur==='robots'){v.replaceChildren(el('h2',{textContent:cur==='seo'?'Page SEO':'Robots & Sitemap'}),filesView());return}
+ if(cur==='seo'){v.replaceChildren(el('h2',{textContent:'robots.txt aur sitemap.xml'}),filesView());return}
  if(!docs[cur]){const text=await read(cur);if(!text){v.replaceChildren(el('p',{textContent:'Page load nahi hua. Website ko online ya local server par kholein, ya login karein.'}));return}docs[cur]=new DOMParser().parseFromString(text,'text/html')}
  if(cur!==view)return;const doc=docs[cur],body=el('div');
  const tabs=el('div',{className:'bar'},btn('Page content',()=>{tab='content';show()},tab==='content'?'on':''),btn('SEO settings',()=>{tab='seo';show()},tab==='seo'?'on':''));
@@ -173,7 +141,7 @@ v.replaceChildren(el('p',{textContent:'Loading…'}));
    body.append(el('details',{},el('summary',{textContent:`${++n}. ${title}`}),inner,el('div',{className:'bar'},hide)))}}
  v.replaceChildren(el('h2',{textContent:PAGES.find(p=>p[0]===cur)[1]+' page'}),el('a',{href:cur,target:'_blank',className:'hint',textContent:'Live page dekhein'}),tabs,body)}
 
-let num=0;for(const [group,items] of [['Website pages',PAGES],['Academic content',[['researchProjects','Research projects'],['publications.html','Publications page'],['books','Books'],['chapters','Book chapters'],['awards','Awards & honours'],['phd','Ph.D. guided'],['themes','M.Pharm themes']]],['Professional profile',[['administrative','Administration'],['professionalBodies','Professional bodies'],['conferences','Conferences'],['visits','International visits'],['memberships','Memberships'],['lectures','Lectures & talks'],['mentorship','Student mentorship']]],['Website content',[['posts','Blog studio'],['media.html','Media gallery'],['videos','Videos'],['photos','Design photos'],['common','Navigation & profile'],['texts','Footer & labels'],['settings','Website settings']]],['SEO & tools',[['seo','Page SEO'],['robots','Robots & Sitemap']]]]){
+let num=0;for(const [group,items] of [['Website pages',PAGES],['Content',[['posts','Blog posts'],['photos','Design photos'],['common','Menu & Profile'],['texts','Footer & Texts']]],['SEO',[['seo','Robots & Sitemap']]]]){
  $('menu').append(el('h5',{textContent:group}));for(const [k,t] of items){const b=btn(`${++num}. ${t}`,()=>{view=k;tab='content';$('find').value='';show()});b.dataset.k=k;$('menu').append(b)}}
 $('find').oninput=()=>{const q=$('find').value.toLowerCase().trim();
  $('view').querySelectorAll('label').forEach(l=>{const hit=!q||(l.textContent+' '+(l.querySelector('input,textarea')?.value||'')).toLowerCase().includes(q);l.hidden=!hit;if(q&&hit)for(let p=l.parentElement;p&&p!==$('view');p=p.parentElement)if(p.tagName==='DETAILS')p.open=true})};
