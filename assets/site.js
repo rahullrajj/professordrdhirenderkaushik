@@ -30,3 +30,6 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .stagger").forEach(el => el.classList.add("is-visible"));
 }
 })();
+;(()=>{let f=location.pathname.split('/').pop()||'index.html';if(!f.includes('.'))f+='.html';const C=window.SITE_CONTENT||{},map=(C.texts||{})[f]||{},pics=(C.images||{})[f]||{};
+document.querySelectorAll('img[src]').forEach(n=>{const k=n.getAttribute('src');if(Object.hasOwn(pics,k))n.src=pics[k]});
+const w=document.createTreeWalker(document.body,4);while(w.nextNode()){const x=w.currentNode,t=x.nodeValue.trim();if(Object.hasOwn(map,t)&&!x.parentElement.closest('script,style'))x.nodeValue=x.nodeValue.replace(t,()=>map[t])}})();
