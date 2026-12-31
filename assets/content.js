@@ -342,7 +342,7 @@ window.SITE_CONTENT = {
     [
       "Teaching",
       "1",
-      "assets/uploads/1798700517159-teaching-philosophy-lecture.png"
+      "assets/uploads/1798700904129-blue-chemistry-lab-lecture.webp"
     ],
     [
       "Teaching",
