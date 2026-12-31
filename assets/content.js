@@ -188,11 +188,6 @@ window.SITE_CONTENT = {
       "Academic Events & Activities"
     ],
     [
-      "\"Recognised with the prestigious OneStage Changemaker Award 2026 for exemplary leadership in advancing sustainability and inspiring collective action. A proud moment of contributing towards a more sustainable future.\"",
-      "assets/uploads/1798572221827.webp",
-      "Awards & Recognition"
-    ],
-    [
       "\"Prof. (Dr.) Dhirender Kaushik Receiving the Changemaker Award at the OneStage Sustainability Dialogue.\"",
       "assets/uploads/1798572840172.webp",
       "Awards & Recognition"
