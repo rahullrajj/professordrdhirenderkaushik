@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Panel | DK Website</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#eef2f6;color:#14283c;font:14px/1.5 system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:14px}
+.hero{background:linear-gradient(120deg,#082e4c,#176181);color:#fff;border-radius:18px;padding:20px 24px;margin-bottom:16px}.hero h1{margin:0;font-size:24px}.hero p{margin:4px 0 0;opacity:.85}
+#app{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}.side{position:sticky;top:10px;background:#0d2438;border-radius:18px;padding:12px;display:grid;gap:4px}.side button,.side a{border:0;background:none;color:#e4eef6;text-align:left;text-decoration:none;padding:11px;border-radius:10px;cursor:pointer;font:600 14px system-ui}.side .on,.side button:hover,.side a:hover{background:#e5bd59;color:#0d2438}
+.box{background:#fff;border:1px solid #dce5ec;border-radius:18px;padding:20px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8e3;border-radius:10px;background:#fff;font:inherit}label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+.btn{border:1px solid #0d2438;background:#0d2438;color:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}.btn.o{background:#fff;color:#0d2438}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.tile{background:#f8fafc;border:1px solid #dce5ec;border-radius:14px;padding:14px;text-align:left;cursor:pointer;overflow-wrap:anywhere}.tile:hover{border-color:#e5bd59}.tile img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+.tools{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:4px;background:#eef2f6;padding:8px;border-radius:10px}.tools button,.tools select,.tools input{width:auto;min-width:34px;height:34px;padding:4px 9px;border:1px solid #cbd8e3;background:#fff;border-radius:8px;cursor:pointer}
+#ed{min-height:380px;border:1px solid #cbd8e3;border-radius:10px;padding:18px;margin-top:8px}#ed img{max-width:100%}#ed td,#ed th{border:1px solid #999;padding:8px}#frame{width:100%;height:70vh;border:2px solid #e5bd59;border-radius:12px;background:#fff}
+summary{cursor:pointer;font-weight:700;margin-top:14px}#msg{position:fixed;right:14px;bottom:20px;max-width:360px;z-index:80;background:#0d2438;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px #0004}#msg.bad{background:#9b2c20}
+@media(max-width:760px){#app{grid-template-columns:1fr}.side{position:static;grid-template-columns:1fr 1fr}}
+/* Refreshed look */
+body{background:#f4f7fb;font:14px/1.6 Inter,"Segoe UI",system-ui,sans-serif}main{max-width:1380px}
+.hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:#fff;color:#0d2438;border:1px solid #e4eaf1;border-left:6px solid #e5bd59;border-radius:14px;padding:14px 22px}.hero h1{font-size:20px}.hero p{color:#64798f}
+#app{grid-template-columns:228px minmax(0,1fr)}.side{min-height:calc(100vh - 110px);align-content:start;border-radius:16px;padding:14px}.side button,.side a{padding:12px 14px}
+.box{border:1px solid #e4eaf1;border-radius:16px;padding:24px;box-shadow:0 8px 24px #0d243810}h2{font-size:19px}
+input,select,textarea{border-color:#d5dfe9}input:focus,select:focus,textarea:focus,#ed:focus{outline:3px solid #e5bd5955;border-color:#e5bd59}
+.btn{transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px #0d24382e}.btn:disabled{opacity:.5;cursor:wait}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.tile{background:#fff;border-radius:14px;overflow:hidden;font:inherit;color:#64798f;transition:transform .18s,box-shadow .18s}.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0d24381f}.tile b{display:block;color:#0d2438;font-size:14px;line-height:1.4}
+#posts .tile img{height:120px;margin:-14px -14px 10px;width:calc(100% + 28px);max-width:none;border-radius:0}
+.bhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.bhead h2{flex:1;margin:0}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.card{border:1px solid #e4eaf1;border-radius:14px;padding:4px 16px 14px;margin-top:14px;background:#fafcfe}
+#coverbox{aspect-ratio:16/9;border:2px dashed #c5d3e0;border-radius:12px;overflow:hidden;display:grid;place-items:center;text-align:center;cursor:pointer;background:#fff;color:#0d2438;font-weight:700}#coverbox:hover{border-color:#e5bd59;background:#fffaf0}#coverbox img{width:100%;height:100%;object-fit:cover}#coverempty small{display:block;font-weight:400;color:#64798f}
+@media(max-width:1000px){.bgrid{grid-template-columns:1fr}}@media(max-width:760px){.side{min-height:0}#app{grid-template-columns:1fr}}
+.gnew{display:grid;grid-template-columns:280px 1fr;gap:18px;padding:16px}#gdrop{aspect-ratio:4/3;border:2px dashed #c5d3e0;border-radius:12px;display:grid;place-items:center;cursor:pointer;overflow:hidden;background:#fff;font-weight:700}#gdrop img,.gitem img{width:100%;height:100%;object-fit:cover}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:18px}.gitem{border:1px solid #e4eaf1;border-radius:14px;overflow:hidden;background:#fff}.gitem>img{aspect-ratio:4/3;height:auto;display:block}.gitem div{padding:10px 12px}.gitem textarea{margin-bottom:8px}hr{border:0;border-top:1px solid #e4eaf1;margin:22px 0}
+@media(max-width:700px){.gnew{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="hero"><h1>Admin Panel ℞</h1><p>Manage your whole website from here.</p></div><div id="msg" hidden></div>
+<form id="login" class="box" style="max-width:420px;margin:auto"><label>GitHub repository (username/repo)</label><input id="repo" required><label>GitHub token</label><input type="password" id="pw" autocomplete="off" required><div class="row"><button class="btn">Log in</button></div></form>
+<div id="app" hidden><nav class="side"><button data-tab="dash">🏠 Dashboard</button><button data-tab="page">📄 Page editor</button><button data-tab="blog">✍️ Write blog</button><button data-tab="up">🖼️ Media</button><button data-tab="code">⚙️ Files &amp; code</button><a href="/" target="_blank">🌐 View website</a><button id="logout">🚪 Log out</button></nav><div>
+<section id="dash" class="box"><div class="row"><h2 style="margin:0;flex:1">Pages</h2><button class="btn" id="newpage">+ New page</button></div><div class="tiles" id="pages"></div><div class="row"><h2 style="margin:0;flex:1">Blog posts</h2><button class="btn" id="newpost">+ New post</button></div><div class="tiles" id="posts"></div></section>
+<section id="page" class="box"><select id="sel"></select><p>Kisi bhi text par click karke likhein (header, menu aur footer bhi). Image, card ya link par click karke neeche ke button dabayein.</p><div class="row"><button class="btn o" id="img">Replace image</button><button class="btn o" id="link">Change link</button><button class="btn o" id="dup">Duplicate item</button><button class="btn o" id="rm">Remove item</button></div><iframe id="frame" title="Page editor"></iframe>
+<details><summary>SEO settings</summary><label>Meta title</label><input id="s_title"><label>Meta description</label><textarea id="s_description"></textarea><label>Meta keywords</label><input id="s_keywords"><label>Robots</label><input id="s_robots"><label>Canonical URL</label><input id="s_canonical"><label>Schema (JSON-LD)</label><textarea id="s_schema" rows="6"></textarea></details><div class="row"><button class="btn" id="savepage">Save &amp; publish</button><button class="btn o" id="delpage">Delete page</button></div></section>
+<section id="blog" class="box"><div class="bhead"><h2 id="bh">New post</h2><button class="btn o" id="delpost" hidden>Delete post</button><button class="btn" id="publish">Publish post</button></div>
+<div class="bgrid"><div><label>Title</label><input id="title" placeholder="Blog ka title"><label>Short description</label><textarea id="excerpt" rows="3" placeholder="Blog card par dikhne wala chhota text"></textarea><label>Article</label>
+<div class="tools"><select id="block"><option value="p">Paragraph<option value="h2">Heading<option value="h3">Subheading<option value="blockquote">Quote</select><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="strikeThrough"><s>S</s></button><button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button><button data-cmd="justifyLeft">Left</button><button data-cmd="justifyCenter">Center</button><button data-cmd="justifyRight">Right</button><button data-cmd="justifyFull">Justify</button><input type="color" id="color" title="Text colour"><button id="alink">🔗 Link</button><button id="aimg">🖼️ Image</button><button id="atable">▦ Table</button><button data-cmd="undo">↶</button><button data-cmd="redo">↷</button><button data-cmd="removeFormat">Clear</button></div><div id="ed" contenteditable="true"></div></div>
+<aside><div class="card"><label>Cover image (blog card wali photo)</label><div id="coverbox" title="Image chunne ke liye click karein"><img id="coverimg" alt="" hidden><span id="coverempty">+ Image upload karein<small>JPG, PNG ya WEBP, max 3 MB</small></span></div><div class="row"><button class="btn" id="coverpick">Upload image</button><button class="btn o" id="coverdel" hidden>Remove</button></div><label>Ya image ka link</label><input id="cover"></div>
+<div class="card"><label>Category</label><select id="category"></select><small>Nayi category ke liye list mein “+ Nayi category” chunein.</small></div>
+<details class="card"><summary>SEO (optional)</summary><label>Meta title</label><input id="mtitle"><label>Meta description</label><textarea id="meta"></textarea><label>Meta keywords</label><input id="keyword"></details></aside></div></section>
+<section id="up" class="box"><div class="bhead"><h2>Gallery photos (website ka Media page)</h2><button class="btn o" id="gdesign">Naya gallery design lagayein</button></div>
+<div class="card gnew"><div id="gdrop" title="Photo chunein"><img id="gimg" alt="" hidden><span id="gempty">+ Photo chunein</span></div><div><label>Caption</label><textarea id="gcap" rows="3"></textarea><label>Category</label><select id="gcat"></select><div class="row"><button class="btn" id="gadd">Gallery mein add karein</button></div></div></div>
+<div class="bhead"><h2>Maujooda photos</h2><button class="btn" id="gsave">Gallery ke badlav save karein</button></div><div id="glist" class="glist"></div><hr><label>Upload image or PDF (max 3 MB)</label><input type="file" id="pick" accept=".webp,.png,.jpg,.jpeg,.gif,.pdf"><div class="row"><button class="btn" id="upload">Upload</button></div><div class="tiles" id="media"></div></section>
+<section id="code" class="box"><p>Website ki koi bhi file edit karein, jaise colours ke liye assets/enhance.css.</p><select id="file"></select><textarea id="src" rows="22" style="font-family:monospace;margin-top:10px" spellcheck="false"></textarea><div class="row"><button class="btn" id="savecode">Save file</button></div></section>
+</div></div><input type="file" id="chooser" accept="image/*" hidden></main><script>
+const $=id=>document.getElementById(id),CJS='assets/content.js';
+const b64=b=>{if(typeof b==='string')b=new TextEncoder().encode(b);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parse=t=>new DOMParser().parseFromString(t,'text/html'),out=d=>'<!doctype html>\n'+d.documentElement.outerHTML;
+let timer;const say=(t,bad)=>{clearTimeout(timer);$('msg').hidden=false;$('msg').textContent=t;$('msg').className=bad?'bad':'';timer=setTimeout(()=>$('msg').hidden=true,bad?15000:7000)};
+const show=on=>{$('login').hidden=on;$('app').hidden=!on};
+/* Talks to GitHub directly with the person's own token. Nothing is written until a Save / Publish / Upload / Delete button is used. */
+let token=sessionStorage.getItem('gt')||'',repo=localStorage.getItem('repo')||'',branch='',prefix='';
+async function gh(p,init={}){const r=await fetch(`https://api.github.com/repos/${repo}${p}`,{...init,cache:'no-store',headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json'}});
+ if(!r.ok){if(r.status===401)show(false);throw Error({401:'Token galat ya expire ho gaya hai.',403:'Token ko “Contents: Read and write” permission dein.',404:'Repo ya file nahi mili. username/repo aur token ka access check karein.',409:'File badal chuki hai. Dobara karein.'}[r.status]||'GitHub error '+r.status)}return r.json()}
+const at=p=>'/contents/'+(prefix+p).split('/').map(encodeURIComponent).join('/');
+async function tree(){branch||=(await gh('')).default_branch;return(await gh(`/git/trees/${encodeURIComponent(branch)}?recursive=1`)).tree.filter(x=>x.type==='blob').map(x=>x.path)}
+async function api(u,method='GET',data){
+ if(u==='files'){const all=await tree(),hit=all.find(p=>p.endsWith(CJS));if(!hit)throw Error('Is repo mein website ki assets/content.js nahi mili.');prefix=hit.slice(0,-CJS.length);
+  return all.filter(p=>p.startsWith(prefix)).map(p=>p.slice(prefix.length)).filter(p=>/\.(html|css|js|json|txt|xml|md|webp|png|jpe?g|gif|svg|pdf)$/i.test(p)&&!p.startsWith('admin/')&&!p.startsWith('.'))}
+ if(method==='GET'){const f=await gh(at(decodeURIComponent(u.split('path=')[1]))+'?ref='+encodeURIComponent(branch));if(!f.content)f.content=(await gh('/git/blobs/'+f.sha)).content;return f}
+ return gh(at(data.path),{method,body:JSON.stringify({message:(method==='DELETE'?'Delete ':'Update ')+data.path,content:data.content,sha:data.sha,branch})})}
+const get=async p=>{const f=await api('file?path='+encodeURIComponent(p));return{text:unb64(f.content),sha:f.sha}};
+const put=(path,text,sha)=>api('file','PUT',{path,content:b64(text),sha});
+const save=async(p,text)=>put(p,text,files.includes(p)?(await get(p)).sha:undefined);
+const del=async p=>api('file','DELETE',{path:p,sha:(await get(p)).sha});
+const guard=fn=>async e=>{e?.preventDefault();const b=e?.submitter||e?.currentTarget;if(b)b.disabled=true;try{await fn(e)}catch(x){say(x.message,true)}if(b)b.disabled=false};
+const DONE='Save ho gaya. Website 1–2 minute mein update hogi.';
+const META={description:'meta[name=description]',keywords:'meta[name=keywords]',robots:'meta[name=robots]',canonical:'link[rel=canonical]',schema:'script[type="application/ld+json"]'};
+const isPost=p=>/^post-.+\.html$/.test(p),name=p=>p==='index.html'?'Home':p.replace(/^post-|\.html$/g,'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+let files=[],page=null,post=null,dirty=false,picked=null,range=null,nodes=[],swaps=[],C=null;
+
+async function content(){const w={};new Function('window',(await get(CJS)).text)(w);return w.SITE_CONTENT}
+const writeContent=c=>save(CJS,'/* Edit from admin */\nwindow.SITE_CONTENT = '+JSON.stringify(c,null,2)+';\n');
+/* Replace a string wherever it lives inside content.js: whole values first, then inside longer text */
+function swap(o,old,neu){let n=0;const run=part=>(function walk(x){for(const k in x){const v=x[k];if(v&&typeof v==='object')walk(v);else if(typeof v==='string'&&(part?v.includes(old):v.trim()===old)){x[k]=part?v.split(old).join(neu):neu;n++}}})(o);run(false);if(!n&&old.length>3)run(true);return n}
+
+async function list(){files=await api('files');show(true);C=await content();
+ const pages=files.filter(p=>/^[^/]+\.html$/.test(p)&&!isPost(p)&&p!=='admin.html').sort((a,b)=>(b==='index.html')-(a==='index.html'));
+ const tile=(a,t)=>`<button class="tile" ${a}><b>${esc(t)}</b><br>Edit</button>`;
+ $('pages').innerHTML=pages.map(p=>tile(`data-open="${esc(p)}"`,name(p))).join('');
+ $('posts').innerHTML=(C.blogs||[]).map((b,i)=>`<button class="tile" data-post="${i}">${b[4]?`<img src="${esc(/^(https?:|\/)/.test(b[4])?b[4]:'/'+b[4])}" alt="" loading="lazy">`:''}<b>${esc(b[1])}</b>${esc(b[0])} · Edit</button>`).join('');
+ $('sel').innerHTML=pages.map(p=>`<option value="${esc(p)}">${esc(name(p))}</option>`).join('');
+ $('file').innerHTML='<option value="">Choose a file…</option>'+files.filter(p=>!/\.(webp|png|jpe?g|gif|pdf)$/i.test(p)).map(p=>`<option>${esc(p)}</option>`).join('');
+ $('media').innerHTML=files.filter(p=>/\.(webp|png|jpe?g|gif|svg|pdf)$/i.test(p)).map(p=>`<button class="tile" data-copy="${esc(p)}">${/pdf$/i.test(p)?'📄 '+esc(p):`<img src="/${esc(p)}" alt="" loading="lazy">`}<br>Copy link</button>`).join('')}
+function tab(id){['dash','page','blog','up','code'].forEach(i=>$(i).hidden=i!==id);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===id))}
+const leave=()=>!dirty||confirm('Bina save kiye badlav chhod dein?');
+
+async function openPage(p){const f=await get(p),doc=parse(f.text);page={path:p};$('sel').value=p;picked=null;swaps=[];nodes=[];
+ $('s_title').value=doc.title;for(const k in META){const el=doc.querySelector(META[k]);$('s_'+k).value=el?(k==='schema'?el.textContent:el.getAttribute(k==='canonical'?'href':'content')):''}
+ $('frame').onload=()=>setTimeout(()=>{const d=$('frame').contentDocument,w=d.createTreeWalker(d.body,4);
+  while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.trim()&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))nodes.push([n,n.nodeValue.trim()])}
+  d.head.insertAdjacentHTML('beforeend','<style>*{animation:none!important}.reveal,.tl-hide{opacity:1!important;transform:none!important;translate:none!important}[data-pick]{outline:3px solid #f2b84b!important}</style>');
+  d.body.contentEditable=true;d.addEventListener('input',()=>dirty=true);
+  d.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();d.querySelector('[data-pick]')?.removeAttribute('data-pick');picked=e.target;picked.setAttribute('data-pick','')},true)},1800);
+ $('frame').src='/'+p+'?edit='+Date.now();dirty=false}
+async function savePage(){const src=parse((await get(page.path)).text),c=await content(),missed=[];let changedC=false;
+ const schema=$('s_schema').value.trim();if(schema)JSON.parse(schema);
+ for(const [n,old] of nodes){const neu=n.nodeValue.trim();if(neu===old||!n.isConnected)continue;let hit=0;
+  const w=src.createTreeWalker(src.body,4);while(w.nextNode()){const s=w.currentNode;if(s.nodeValue.trim()===old){s.nodeValue=s.nodeValue.replace(old,()=>neu);hit++}}
+  if(swap(c,old,neu)){changedC=true;hit++}if(!hit)missed.push(old)}
+ for(const [old,neu] of swaps){src.querySelectorAll('img,a').forEach(e=>{for(const a of['src','href'])if(e.getAttribute(a)===old)e.setAttribute(a,neu)});if(swap(c,old,neu))changedC=true;else if(!src.body.innerHTML.includes(neu))missed.push(old)}
+ src.title=$('s_title').value;
+ for(const k in META){const v=$('s_'+k).value.trim();let el=src.querySelector(META[k]);if(!v){el?.remove();continue}
+  if(!el){el=src.createElement(k==='schema'?'script':k==='canonical'?'link':'meta');if(k==='schema')el.type='application/ld+json';else if(k==='canonical')el.rel=k;else el.name=k;src.head.append(el)}
+  if(k==='schema')el.textContent=v.replace(/</g,'\\u003c');else el.setAttribute(k==='canonical'?'href':'content',v)}
+ const before=out(parse((await get(page.path)).text));if(out(src)!==before)await save(page.path,out(src));if(changedC)await writeContent(c);
+ nodes=nodes.map(([n])=>[n,n.nodeValue.trim()]);swaps=[];dirty=false;
+ if(missed.length)say('Save hua, par ye text “Files & code” se badalna hoga: '+missed.join(' | '),true);else say(DONE)}
+
+/* Duplicate / remove the list entry that contains the clicked card */
+async function item(remove){if(!picked)return say('Pehle page mein kisi card ya entry par click karein.',true);
+ const box=picked.closest('article,li,figure,.metric,.publication,.journey-item')||picked,texts=[...box.querySelectorAll('h2,h3,h4,p,strong,span')].map(e=>e.textContent.trim()).filter(t=>t.length>3);
+ if(!texts.length)texts.push(box.textContent.trim());const c=await content();let best=null;
+ for(const k in c)if(Array.isArray(c[k]))c[k].forEach((row,i)=>{const s=[].concat(row).join(' ');const score=texts.filter(t=>s.includes(t)).reduce((a,t)=>a+t.length,0);if(score&&(!best||score>best.score))best={k,i,score,row}});
+ if(!best)return say('Is jagah ki list nahi mili.',true);
+ if(!confirm((remove?'Hataayein: ':'Copy banayein: ')+[].concat(best.row)[0]+' …?'))return;
+ if(remove)c[best.k].splice(best.i,1);else c[best.k].splice(best.i+1,0,JSON.parse(JSON.stringify(best.row)));
+ await writeContent(c);say(DONE+' 2 minute baad page dobara kholein.')}
+
+async function upload(file){if(file.size>3e6)throw Error('File 3 MB se chhoti honi chahiye.');const path=`assets/uploads/${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-')}`;await api('file','PUT',{path,content:b64(new Uint8Array(await file.arrayBuffer()))});files.push(path);return path}
+function choose(fn){$('chooser').value='';$('chooser').onchange=guard(async()=>{const f=$('chooser').files[0];if(f)await fn(f)});$('chooser').click()}
+
+function clean(html){const d=parse(html);d.querySelectorAll('script,style,meta,link,iframe,object,form,title').forEach(e=>e.remove());d.body.querySelectorAll('*').forEach(e=>{for(const a of[...e.attributes])if(/^on|^class$|^id$/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)});return d.body.innerHTML}
+const F=['category','title','excerpt',null,'cover',null,null,'mtitle','meta','keyword'];
+let preview='';
+function coverView(){const v=$('cover').value.trim(),src=preview||(v&&!/^(https?:|data:|\/)/.test(v)?'/'+v:v);$('coverimg').hidden=!v;$('coverempty').hidden=!!v;$('coverdel').hidden=!v;$('coverpick').textContent=v?'Change image':'Upload image';if(v)$('coverimg').src=src}
+function pickCover(){choose(async f=>{say('Image upload ho rahi hai…');$('cover').value=await upload(f);preview=URL.createObjectURL(f);coverView();dirty=true;say('Image upload ho gayi. Ab '+(post?'“Update post”':'“Publish post”')+' dabayein.')})}
+$('coverpick').onclick=$('coverbox').onclick=pickCover;
+$('coverdel').onclick=()=>{$('cover').value='';preview='';coverView();dirty=true};
+$('cover').addEventListener('input',()=>{preview='';coverView()});
+/* Category dropdown with "new category" */
+function fillCats(sel,cats,cur){const all=[...new Set([...cats,cur].filter(Boolean))];sel.innerHTML=all.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')+'<option value="__new">+ Nayi category…</option>';sel.value=cur||all[0]||'';
+ if(sel.value==='__new')sel.selectedIndex=-1;sel.dataset.last=sel.value;
+ sel.onchange=()=>{if(sel.value==='__new'){const n=(prompt('Nayi category ka naam')||'').trim();if(!n){sel.value=sel.dataset.last;return}if(![...sel.options].some(o=>o.value===n))sel.add(new Option(n,n),sel.options.length-1);sel.value=n}sel.dataset.last=sel.value;dirty=true}}
+/* Gallery */
+let G=[],gpath='';const previews={},cats=()=>G.map(x=>x[2]),srcOf=p=>previews[p]||(/^(https?:|\/)/.test(p)?p:'/'+p);
+function drawGallery(){$('glist').innerHTML='';G.forEach((row,i)=>{const d=document.createElement('div');d.className='gitem';
+ d.innerHTML=`<img src="${esc(srcOf(row[1]))}" alt="" loading="lazy"><div><label>Caption</label><textarea rows="3"></textarea><label>Category</label><select></select><div class="row"><button class="btn o">Photo badlein</button><button class="btn o">↑</button><button class="btn o">↓</button><button class="btn o">Delete</button></div></div>`;
+ const t=d.querySelector('textarea'),s=d.querySelector('select'),[ph,up,down,rm]=d.querySelectorAll('button');t.value=row[0];t.oninput=()=>{row[0]=t.value;dirty=true};fillCats(s,cats(),row[2]);const pick=s.onchange;s.onchange=()=>{pick();row[2]=s.value};
+ const move=n=>{if(n<0||n>=G.length)return;G.splice(n,0,G.splice(i,1)[0]);dirty=true;drawGallery()};up.onclick=()=>move(i-1);down.onclick=()=>move(i+1);
+ rm.onclick=()=>{if(confirm('Ye photo gallery se hataayein?')){G.splice(i,1);dirty=true;drawGallery()}};
+ ph.onclick=()=>choose(async f=>{const p=await upload(f);previews[p]=URL.createObjectURL(f);row[1]=p;dirty=true;drawGallery();say('Photo badal gayi. “Save” dabayein.')});$('glist').append(d)})}
+async function loadGallery(){const c=await content();G=(c.media||[]).map(x=>[x[0]||'',x[1]||'',x[2]||'']);gpath='';$('gimg').hidden=true;$('gempty').hidden=false;$('gcap').value='';fillCats($('gcat'),cats(),cats()[0]);drawGallery()}
+async function saveGallery(){const c=await content();c.media=G;await writeContent(c);dirty=false;say(DONE)}
+$('gdrop').onclick=()=>choose(async f=>{say('Upload ho rahi hai…');gpath=await upload(f);previews[gpath]=URL.createObjectURL(f);$('gimg').src=previews[gpath];$('gimg').hidden=false;$('gempty').hidden=true;say('Photo upload ho gayi. Caption likh kar add karein.')});
+$('gadd').onclick=guard(async()=>{const cap=$('gcap').value.trim(),cat=$('gcat').value;if(!gpath||!cap||!cat||cat==='__new')throw Error('Photo, caption aur category teeno zaroori hain.');G.unshift([cap,gpath,cat]);await saveGallery();await loadGallery()});
+$('gsave').onclick=guard(saveGallery);
+const GALLERY_CSS=`
+/* gallery-v2 */
+#media{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))!important;gap:22px!important}
+#media .gallery-card{position:relative!important;aspect-ratio:4/3;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:20px!important;overflow:hidden;background:#082e4c;box-shadow:0 14px 30px #082e4c26;cursor:zoom-in;transition:transform .3s,box-shadow .3s}
+#media .gallery-card img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:center 25%;margin:0!important;transition:transform .5s}
+#media .gallery-card figcaption{position:absolute;left:0;right:0;bottom:0;margin:0!important;padding:0 20px 18px!important;border-top:48px solid transparent;background:linear-gradient(transparent,#041a2ce6 40px,#041a2cf5) border-box;color:#fff!important;font-size:14px;line-height:1.55;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#media .gallery-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px #082e4c40}#media .gallery-card:hover img{transform:scale(1.06)}
+`;
+$('gdesign').onclick=guard(async()=>{const p='assets/enhance.css',f=await get(p);if(f.text.includes('/* gallery-v2 */'))return say('Naya design pehle se laga hai.');if(!confirm('Website ke Media page par naya gallery design lagayein?'))return;await put(p,f.text+GALLERY_CSS,f.sha);say(DONE)});
+function openPost(i){const b=i==null?[]:C.blogs[i];post=i==null?null:{i,row:b};fillCats($('category'),(C.blogs||[]).map(x=>x[0]),b[0]||(C.blogs||[])[0]?.[0]||'Research');F.forEach((id,j)=>{if(id&&j)$(id).value=b[j]||''});
+ preview='';coverView();$('ed').innerHTML=clean(b[5]||'<p><br></p>');$('bh').textContent=post?'Edit post':'New post';$('publish').textContent=post?'Update post':'Publish post';$('delpost').hidden=!post;dirty=false;tab('blog')}
+async function sitemap(file,add){if(!files.includes('sitemap.xml'))return;const s=await get('sitemap.xml'),base=s.text.match(/<loc>(https?:\/\/[^/<]+)/)?.[1];if(!base)return;const tag=`<url><loc>${base}/${file}</loc></url>`;let t=s.text.replace(tag,'');if(add)t=t.replace('</urlset>',tag+'</urlset>');if(t!==s.text)await put('sitemap.xml',t,s.sha)}
+async function publish(){const [cat,title,short,cover,mt,md,kw]=['category','title','excerpt','cover','mtitle','meta','keyword'].map(i=>$(i).value.trim());
+ if(!title||!cat||!short||!($('ed').textContent.trim()||$('ed').querySelector('img,table')))throw Error('Title, category, description aur article zaroori hain.');
+ const c=await content();c.blogs??=[];const at=post?c.blogs.findIndex(b=>b[1]===post.row[1]):-1;
+ const slug=post?.row[6]||slugify(title)||'post-'+Date.now(),path=`post-${slug}.html`;if(!post&&files.includes(path))throw Error('Is title ki post pehle se hai.');
+ const date=post?.row[3]||new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}),body=clean($('ed').innerHTML),desc=md||short;
+ const ld=JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:title,description:desc,author:{'@type':'Person',name:c.name}}).replace(/</g,'\\u003c');
+ await save(path,`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(mt||title)}</title><meta name="description" content="${esc(desc)}"><meta name="keywords" content="${esc(kw)}"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/enhance.css"><script type="application/ld+json">${ld}<\/script></head>\n<body data-page="blog"><div id="header"></div><main><section class="inner-hero"><div class="container"><p>${esc(cat)} · ${esc(date)}</p><h1>${esc(title)}</h1></div></section><article style="max-width:780px;margin:36px auto;padding:0 20px;line-height:1.8">${cover?`<img src="${esc(cover)}" alt="${esc(title)}" style="width:100%;border-radius:16px">`:''}${body}<p><a href="blog.html">Back to Blog</a></p></article></main><div id="footer"></div><script src="assets/content.js"><\/script><script src="assets/site.js"><\/script><script src="assets/enhance.js"><\/script></body></html>\n`);
+ const row=[cat,title,short,date,cover,body,slug,mt,md,kw];if(at>=0)c.blogs[at]=row;else c.blogs.unshift(row);
+ await writeContent(c);await sitemap(path,true);await list();openPost(c.blogs.indexOf(row));say(DONE)}
+
+$('login').onsubmit=guard(async()=>{repo=$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,'');token=$('pw').value.trim();branch='';prefix='';
+ await list();localStorage.setItem('repo',repo);sessionStorage.setItem('gt',token);$('pw').value='';$('msg').hidden=true;tab('dash')});
+$('logout').onclick=()=>{if(!leave())return;sessionStorage.removeItem('gt');dirty=false;location.reload()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=guard(async()=>{const t=b.dataset.tab;if(t==='page'&&!page)await openPage('index.html');if(t==='blog'&&!post&&!$('ed').innerHTML)return openPost(null);if(t==='up'){if(!leave())return;dirty=false;await loadGallery()}tab(t)}));
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),c=e.target.closest('[data-copy]'),p=e.target.closest('[data-post]');
+ if(c)navigator.clipboard.writeText(c.dataset.copy).then(()=>say('Link copy ho gaya: '+c.dataset.copy));
+ if(p&&leave())openPost(+p.dataset.post);
+ if(o&&leave())openPage(o.dataset.open).then(()=>tab('page')).catch(x=>say(x.message,true))});
+$('sel').onchange=guard(async()=>{if(leave())await openPage($('sel').value);else $('sel').value=page.path});
+['s_title','s_description','s_keywords','s_robots','s_canonical','s_schema','title','category','excerpt','cover','mtitle','meta','keyword','ed','src'].forEach(i=>$(i).addEventListener('input',()=>dirty=true));
+$('savepage').onclick=guard(savePage);$('dup').onclick=guard(()=>item(false));$('rm').onclick=guard(()=>item(true));
+$('img').onclick=()=>{if(!picked)return say('Pehle page mein image ya card par click karein.',true);
+ const w=$('frame').contentWindow;let el=picked,old=el.tagName==='IMG'?el.getAttribute('src'):null,css=false;
+ for(;!old&&el&&el!==w.document.body;el=el.parentElement){const m=w.getComputedStyle(el,'::before').backgroundImage.match(/url\("([^"]+)"\)/);if(m){old=m[1];css=true;break}}
+ if(!old)return say('Yahan badalne wali image nahi mili.',true);
+ choose(async f=>{const neu=await upload(f);
+  if(!css){picked.setAttribute('src',neu);swaps.push([old,neu]);dirty=true;return say('Upload ho gayi. Save & publish dabayein.')}
+  const file=old.split('?')[0].split('/').pop(),ext=old.startsWith(location.origin)?null:old;const c=await content(),sheet=await get('assets/enhance.css');
+  let hit=swap(c,ext||old.replace(location.origin+'/',''),neu);if(hit)await writeContent(c);
+  const key=ext||file,esc2=key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),css2=sheet.text.replace(new RegExp(`url\\((["']?)(?:${esc2}|(?:\\.\\./|assets/)?${esc2})\\1\\)`,'g'),`url("${neu.replace('assets/','')}")`);
+  if(css2!==sheet.text){await put('assets/enhance.css',css2,sheet.sha);hit++}
+  say(hit?DONE:'Ye photo badal nahi payi. Files & code se badlein.',!hit)})};
+$('link').onclick=()=>{const a=picked?.closest('a');if(!a)return say('Pehle page mein link ya button par click karein.',true);const old=a.getAttribute('href'),v=prompt('Link address',old);if(v&&v!==old&&!/^\s*javascript:/i.test(v)){a.setAttribute('href',v);swaps.push([old,v]);dirty=true}};
+$('newpost').onclick=()=>{if(leave())openPost(null)};$('publish').onclick=guard(publish);
+$('delpost').onclick=guard(async()=>{if(!confirm('Ye post delete karein?'))return;const c=await content(),slug=post.row[6];c.blogs=c.blogs.filter(b=>b[1]!==post.row[1]);await writeContent(c);const p=`post-${slug}.html`;if(slug&&files.includes(p)){await del(p);await sitemap(p,false)}dirty=false;await list();openPost(null);tab('dash');say(DONE)});
+$('newpage').onclick=guard(async()=>{const t=prompt('Naye page ka naam');if(!t)return;const p=slugify(t)+'.html';if(files.includes(p))throw Error('Ye page pehle se hai.');const d=parse((await get('contact.html')).text);d.title=t;d.body.dataset.page=slugify(t);d.querySelector('main').innerHTML=`<section class="inner-hero"><div class="container"><h1>${esc(t)}</h1></div></section><section class="section"><div class="container"><p>Yahan apna text likhein.</p></div></section>`;await save(p,out(d));await list();say('Page ban gaya. 2 minute baad kholein. Menu mein jodne ke liye content.js mein menu badlein.')});
+$('delpage').onclick=guard(async()=>{if(page.path==='index.html')throw Error('Home page delete nahi ho sakta.');if(!confirm(page.path+' delete karein?'))return;await del(page.path);page=null;dirty=false;await list();tab('dash')});
+$('file').onchange=guard(async()=>{$('src').value=$('file').value?(await get($('file').value)).text:''});
+$('savecode').onclick=guard(async()=>{const p=$('file').value;if(!p)throw Error('File chunein.');await save(p,$('src').value);dirty=false;say(DONE)});
+$('upload').onclick=guard(async()=>{const f=$('pick').files[0];if(!f)throw Error('File chunein.');await upload(f);await list();say('Upload ho gaya.')});
+document.querySelectorAll('[data-cmd]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{document.execCommand(b.dataset.cmd);dirty=true}});
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&$('ed').contains(s.anchorNode))range=s.getRangeAt(0).cloneRange()});
+const exec=(c,v)=>{$('ed').focus();if(range){const s=getSelection();s.removeAllRanges();s.addRange(range)}document.execCommand(c,false,v);dirty=true};
+$('block').onchange=()=>exec('formatBlock',$('block').value);$('color').oninput=()=>exec('foreColor',$('color').value);
+$('alink').onclick=()=>{const v=prompt('Link (https://…)');if(v&&!/^\s*javascript:/i.test(v))exec('createLink',v)};
+$('aimg').onclick=()=>choose(async f=>exec('insertImage',await upload(f)));
+$('atable').onclick=()=>exec('insertHTML','<table style="border-collapse:collapse;width:100%"><tr><th>Heading</th><th>Heading</th></tr><tr><td>Text</td><td>Text</td></tr></table><p><br></p>');
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+$('repo').value=repo;if(token&&repo)list().then(()=>tab('dash')).catch(()=>show(false));else show(false);
+
+</script></body></html>
